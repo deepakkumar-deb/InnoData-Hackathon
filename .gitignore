@@ -8,11 +8,13 @@ dist/
 build/
 repos/
 .harbor_runs/
+.harbor_validation/
 validation_runs/
 .env
 *.log
 ~$*
 *.tmp
+*.mp4
 DeepThink_Submission_Deck_Final.pptx
 DeepThink_Submission_Deck_Final.pdf
 Innodata_Coding_Task_Factory_Deck.pdf

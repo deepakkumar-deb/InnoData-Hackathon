@@ -79,10 +79,10 @@ Our mutator extracts added/modified lines from each task's `reference.patch` and
 
 6. **Nonexistent Type Test Mapping in Click `8.5.1` (`planner.py`)**:
    - *Failure Observed:* `click-ip-network-param-type` initially suggested `tests/test_types/test_primitives.py`, which does not exist in Click `8.5.1`, silently reducing `pass_to_pass` coverage to `39` checks.
-   - *Fix:* Updated `planner.py` to map the real `tests/test_types/test_ParamType.py` and `tests/test_types/test_convert_type.py` modules, increasing verified `pass_to_pass` regression checks to `71` (`1,930` total across the 5-task suite) across `1.86s–7.31s` per worktree validation pass.
+   - *Fix:* Updated `planner.py` to map the real `tests/test_types/test_ParamType.py` and `tests/test_types/test_convert_type.py` modules, increasing verified `pass_to_pass` regression checks to `71` (`1,930` total across the 5-task suite) across `2.81s–7.86s` per worktree validation pass.
 
-### Environment Execution Note
-- On this development host, **Docker Desktop was not yet installed**, so `harbor lint` (`0` findings across all 5 tasks), repeatable 2x isolated git-worktree `nop`/`oracle` validation (`tests/grade.py`), and AST mutation testing ran locally, while `docker_nop_reward` / `docker_oracle_reward` in `generated_tasks/validation_summary.json` remain `null` until executed on a host with Docker running (`task-factory validate --docker` or `harbor run -p ... -a nop/oracle`).
+### Verified Live Docker & Local Execution Evidence
+- **Docker Engine (`29.10.1`, `linux/x86_64`)**: Executed `python -m task_factory validate --repo repos/click --tasks-dir generated_tasks --repeat 2 --docker` (`harbor run -a nop` and `-a oracle` with `environment_mode = "separate"` and `artifacts = ["/app/src"]`). All **5/5** generated task packages achieved **`docker_nop_reward = 0.0`** and **`docker_oracle_reward = 1.0`** alongside `harbor lint` (`0` findings), repeatable 2x worktree passes (`0.0 / 1.0`), and `34/34 (100%)` AST mutants killed (see [generated_tasks/validation_summary.json](generated_tasks/validation_summary.json) and [generated_tasks/VALIDATION_EVIDENCE.md](generated_tasks/VALIDATION_EVIDENCE.md)).
 
 ---
 

@@ -38,14 +38,14 @@ SLIDE_REPLACEMENTS: dict[str, list[tuple[str, str, int]]] = {
         ("<a:t>~0.1s</a:t>", "<a:t>0</a:t>", 1),
         ("<a:t>clone setup per worktree</a:t>", "<a:t>re-clones (--shared git)</a:t>", 1),
         ("<a:t>39\u2013817</a:t>", "<a:t>71\u2013817</a:t>", 1),
-        ("<a:t>1.9\u201313.8s</a:t>", "<a:t>1.9\u20137.3s</a:t>", 1),
+        ("<a:t>1.9\u201313.8s</a:t>", "<a:t>2.8\u20137.9s</a:t>", 1),
     ],
     "ppt/slides/slide10.xml": [
         ("<a:t>39</a:t>", "<a:t>71</a:t>", 1),
         ("Runnable pipeline &amp; 8 passing unit tests", "Runnable pipeline &amp; 10 passing unit tests", 1),
         (
             "<a:t>5 mandatory deliverables included</a:t>",
-            "<a:t>5 mandatory deliverables included (Harbor lint + 2x worktree grading; --docker ready)</a:t>",
+            "<a:t>5 mandatory deliverables included (Harbor lint + 2x worktree + live Docker 0.0/1.0 verified)</a:t>",
             1,
         ),
     ],

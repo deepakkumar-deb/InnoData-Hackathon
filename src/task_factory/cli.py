@@ -191,6 +191,8 @@ def validate(
     table.add_column("nop (expect 0.0)")
     table.add_column("oracle (expect 1.0)")
     table.add_column("Mutation Score")
+    if docker:
+        table.add_column("Docker (nop/orc)")
     table.add_column("Status")
 
     for r in reports:
@@ -202,14 +204,17 @@ def validate(
             if r.mutation_report
             else "skipped"
         )
-        table.add_row(
+        row_cells = [
             r.task_id,
             "PASS" if r.harbor_lint_passed else "FAIL",
             f"{nop_str} ({'OK' if r.repeatable_nop else 'FAIL'})",
             f"{orc_str} ({'OK' if r.repeatable_oracle else 'FAIL'})",
             mut_str,
-            "[green]VALID[/green]" if r.overall_valid else "[red]INVALID[/red]",
-        )
+        ]
+        if docker:
+            row_cells.append(f"{r.docker_nop_reward} / {r.docker_oracle_reward}")
+        row_cells.append("[green]VALID[/green]" if r.overall_valid else "[red]INVALID[/red]")
+        table.add_row(*row_cells)
     console.print(table)
 
     variation_metrics = check_substantive_variation(specs) if specs else {}
@@ -246,8 +251,8 @@ def validate(
     evidence_lines.extend(
         [
             "",
-            "| Task ID | Harbor Lint | `nop` (2x) | `oracle` (2x) | Mutation Score | Valid |",
-            "|---|---|---|---|---|---|",
+            "| Task ID | Harbor Lint | `nop` (2x) | `oracle` (2x) | Mutation Score | Docker (`nop`/`oracle`) | Valid |",
+            "|---|---|---|---|---|---|---|",
         ]
     )
     for r in reports:
@@ -259,9 +264,14 @@ def validate(
             if r.mutation_report
             else "n/a"
         )
+        doc_str = (
+            f"`{r.docker_nop_reward} / {r.docker_oracle_reward}`"
+            if (r.docker_nop_reward is not None or r.docker_oracle_reward is not None)
+            else "not run"
+        )
         evidence_lines.append(
             f"| `{r.task_id}` | {'PASS' if r.harbor_lint_passed else 'FAIL'} | "
-            f"`{nop_str}` | `{orc_str}` | `{mut_str}` | {'YES' if r.overall_valid else 'NO'} |"
+            f"`{nop_str}` | `{orc_str}` | `{mut_str}` | {doc_str} | {'YES' if r.overall_valid else 'NO'} |"
         )
     for r in reports:
         evidence_lines.extend(
@@ -273,6 +283,10 @@ def validate(
                 f"- **oracle Run 1 (`{r.oracle_runs[0].passed_f2p}/{r.oracle_runs[0].total_f2p}` f2p, `{r.oracle_runs[0].passed_p2p}/{r.oracle_runs[0].total_p2p}` p2p, `{r.oracle_runs[0].duration_sec}s`):** reward `{r.oracle_runs[0].reward}`",
             ]
         )
+        if r.docker_nop_reward is not None or r.docker_oracle_reward is not None:
+            evidence_lines.append(
+                f"- **Docker Harbor Run (`harbor run -a nop/oracle`):** nop=`{r.docker_nop_reward}`, oracle=`{r.docker_oracle_reward}`"
+            )
         if r.mutation_report:
             evidence_lines.append(
                 f"- **AST Mutants ({r.mutation_report.killed_mutants}/{r.mutation_report.total_mutants} killed):**"

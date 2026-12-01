@@ -163,6 +163,10 @@ def _run_harbor_docker(
     shutil.rmtree(out_dir, ignore_errors=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     prefix = [harbor_cmd] if isinstance(harbor_cmd, str) else list(harbor_cmd)
+    env = os.environ.copy()
+    win_docker_bin = Path(r"C:\Program Files\Docker\Docker\resources\bin")
+    if win_docker_bin.is_dir() and str(win_docker_bin) not in env.get("PATH", ""):
+        env["PATH"] = f"{win_docker_bin}{os.pathsep}{env.get('PATH', '')}"
     proc = subprocess.run(
         [
             *prefix,
@@ -178,6 +182,7 @@ def _run_harbor_docker(
             "--no-delete",
             "-y",
         ],
+        env=env,
         capture_output=True,
         text=True,
         timeout=600,

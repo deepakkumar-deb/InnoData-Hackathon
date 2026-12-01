@@ -53,8 +53,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 5.138,
-          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 3.23s"
+          "duration_sec": 6.941,
+          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 4.13s"
         },
         {
           "mode": "nop",
@@ -65,8 +65,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 4.783,
-          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 2.97s"
+          "duration_sec": 7.392,
+          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 4.80s"
         }
       ],
       "oracle_runs": [
@@ -79,8 +79,8 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 5.044,
-          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 3.08s"
+          "duration_sec": 5.632,
+          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 3.39s"
         },
         {
           "mode": "oracle",
@@ -91,14 +91,14 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 5.02,
-          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 3.05s"
+          "duration_sec": 7.234,
+          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 4.75s"
         }
       ],
       "repeatable_nop": true,
       "repeatable_oracle": true,
-      "docker_nop_reward": null,
-      "docker_oracle_reward": null,
+      "docker_nop_reward": 0.0,
+      "docker_oracle_reward": 1.0,
       "mutation_report": {
         "task_id": "click-choice-completion-descriptions",
         "total_mutants": 8,
@@ -199,8 +199,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 2.947,
-          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 1.18s"
+          "duration_sec": 3.958,
+          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 1.48s"
         },
         {
           "mode": "nop",
@@ -211,8 +211,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 2.424,
-          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 0.80s"
+          "duration_sec": 3.15,
+          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 1.20s"
         }
       ],
       "oracle_runs": [
@@ -225,8 +225,8 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 2.192,
-          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 0.59s"
+          "duration_sec": 3.684,
+          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 1.35s"
         },
         {
           "mode": "oracle",
@@ -237,14 +237,14 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 2.375,
-          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 0.79s"
+          "duration_sec": 3.079,
+          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 0.95s"
         }
       ],
       "repeatable_nop": true,
       "repeatable_oracle": true,
-      "docker_nop_reward": null,
-      "docker_oracle_reward": null,
+      "docker_nop_reward": 0.0,
+      "docker_oracle_reward": 1.0,
       "mutation_report": {
         "task_id": "click-group-command-aliases",
         "total_mutants": 8,
@@ -345,8 +345,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 2.287,
-          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 0.72s"
+          "duration_sec": 3.878,
+          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 1.46s"
         },
         {
           "mode": "nop",
@@ -357,8 +357,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 2.012,
-          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 0.68s"
+          "duration_sec": 3.189,
+          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 1.04s"
         }
       ],
       "oracle_runs": [
@@ -371,8 +371,8 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 2.058,
-          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 0.57s"
+          "duration_sec": 3.566,
+          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 1.08s"
         },
         {
           "mode": "oracle",
@@ -383,14 +383,14 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 1.949,
-          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 0.60s"
+          "duration_sec": 3.032,
+          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 0.92s"
         }
       ],
       "repeatable_nop": true,
       "repeatable_oracle": true,
-      "docker_nop_reward": null,
-      "docker_oracle_reward": null,
+      "docker_nop_reward": 0.0,
+      "docker_oracle_reward": 1.0,
       "mutation_report": {
         "task_id": "click-help-examples-section",
         "total_mutants": 2,
@@ -437,8 +437,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 1.863,
-          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.61s"
+          "duration_sec": 2.926,
+          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.90s"
         },
         {
           "mode": "nop",
@@ -449,8 +449,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 2.054,
-          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.63s"
+          "duration_sec": 2.818,
+          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.99s"
         }
       ],
       "oracle_runs": [
@@ -463,8 +463,8 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 1.89,
-          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.54s"
+          "duration_sec": 2.809,
+          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.80s"
         },
         {
           "mode": "oracle",
@@ -475,14 +475,14 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 1.939,
-          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.54s"
+          "duration_sec": 3.069,
+          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.87s"
         }
       ],
       "repeatable_nop": true,
       "repeatable_oracle": true,
-      "docker_nop_reward": null,
-      "docker_oracle_reward": null,
+      "docker_nop_reward": 0.0,
+      "docker_oracle_reward": 1.0,
       "mutation_report": {
         "task_id": "click-ip-network-param-type",
         "total_mutants": 8,
@@ -583,8 +583,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 4.382,
-          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 2.90s"
+          "duration_sec": 7.857,
+          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 5.37s"
         },
         {
           "mode": "nop",
@@ -595,8 +595,8 @@
           "reward": 0.0,
           "expected_reward": 0.0,
           "matched_expectation": true,
-          "duration_sec": 7.312,
-          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 4.89s"
+          "duration_sec": 4.44,
+          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 3.03s"
         }
       ],
       "oracle_runs": [
@@ -609,8 +609,8 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 5.802,
-          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 4.15s"
+          "duration_sec": 4.738,
+          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 2.76s"
         },
         {
           "mode": "oracle",
@@ -621,14 +621,14 @@
           "reward": 1.0,
           "expected_reward": 1.0,
           "matched_expectation": true,
-          "duration_sec": 5.739,
-          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 3.73s"
+          "duration_sec": 4.055,
+          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 2.66s"
         }
       ],
       "repeatable_nop": true,
       "repeatable_oracle": true,
-      "docker_nop_reward": null,
-      "docker_oracle_reward": null,
+      "docker_nop_reward": 0.0,
+      "docker_oracle_reward": 1.0,
       "mutation_report": {
         "task_id": "click-option-conflicts-with",
         "total_mutants": 8,

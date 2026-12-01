@@ -1,6 +1,6 @@
-# Solution Deck Content (`Innodata _ IDEA SUBMISSION - Google Slides` Customization Guide)
+# Solution Deck Content (`DeepThink_Submission_Deck.pptx` / `.pdf` Reference Outline)
 
-Use this copy to update your Google Slides deck and export it as a **PDF ≤ 5 MB** for the Hack2skill `Upload your solution deck *` field. Make sure to **remove all references to "synthetic images" and "multimodal LLM APIs"** from the starter template.
+Rendered into **`DeepThink_Submission_Deck.pptx`** and exported as **`DeepThink_Submission_Deck.pdf`** (`<= 5 MB`) for the Hack2skill `Upload your solution deck *` field, preserving the official Innodata template artwork and headers with all Track 2 starter placeholders replaced.
 
 ---
 
@@ -28,16 +28,14 @@ Build an automated, AST-grounded **Coding Task Factory** that profiles `pallets/
 ---
 
 ## Slide 4 — Key Features Offered
-*(Add a clean 4-card visual layout or icons for each feature)*
 1. **Repository AST & Test-Import Profiler:** Maps modules, classes, methods, and regression tests directly from `pallets/click`.
 2. **Dual-Mode Feature Synthesizer:** Supports continuous LLM synthesis (`--mode llm` via LiteLLM/`httpx` + auto-repair loop) and deterministic AST-grounded blueprint synthesis (`--mode blueprint`).
 3. **Harbor `v0.25.x` Task Packager:** Generates `instruction.md`, `task.toml`, `environment/Dockerfile`, `solution/solve.sh` + `reference.patch`, and `tests/grade.py` + `fail_to_pass.json` + `pass_to_pass.json`.
-4. **Automated Validation & Mutation Matrix:** Runs `harbor lint`, 2x repeatable `nop` (`0.0`) & `oracle` (`1.0`) checks, and AST mutation testing with JSON + CLI reporting.
+4. **Automated Validation & Mutation Matrix:** Runs `harbor lint`, 2x repeatable worktree + live Docker `nop` (`0.0`) & `oracle` (`1.0`) checks, and AST mutation testing with JSON + HTML dashboard reporting.
 
 ---
 
 ## Slide 5 — Process Flow Diagram
-*(Paste the rendered Mermaid diagram below onto Slide 5)*
 
 ```mermaid
 flowchart LR
@@ -53,16 +51,13 @@ flowchart LR
 
 ---
 
-## Slide 6 — CLI & Output Artifacts Mockup
-*(Take a screenshot of running `task-factory pipeline --repo repos/click --out generated_tasks --count 5 --mode blueprint` in your terminal showing the Rich validation table, and place it on Slide 6!)*
-
+## Slide 6 — CLI & Output Artifacts Showcase
 Caption:
-> Single-command CLI (`task-factory pipeline`) profiling `pallets/click`, verifying variation metrics (`5/5` subsystems), running `harbor lint`, executing repeatable `nop`/`oracle` gates, and reporting 100% AST mutation kill scores.
+> Single-command CLI (`task-factory pipeline`) profiling `pallets/click`, verifying variation metrics (`5/5` subsystems), running `harbor lint`, executing repeatable worktree and live Docker `nop`/`oracle` gates, and reporting 100% AST mutation kill scores alongside the Harbor task package tree.
 
 ---
 
 ## Slide 7 — Architecture Diagram of the Proposed Solution
-*(Paste the rendered Mermaid diagram below onto Slide 7)*
 
 ```mermaid
 flowchart TD
@@ -113,8 +108,8 @@ flowchart TD
   - `click-help-examples-section` (3 f2p, 179 p2p, 2/2 mutants killed)
   - `click-group-command-aliases` (3 f2p, 129 p2p, 8/8 mutants killed)
   - `click-choice-completion-descriptions` (3 f2p, 734 p2p, 8/8 mutants killed)
-- **Metrics Summary:** `5/5` Harbor Lint PASS · `10/10` repeatable `nop=0.0` & `oracle=1.0` across `1,930` regression checks · `34/34` (100%) AST mutants killed · `max_instruction_jaccard = 0.2129`
-- **Deliverables:** Public GitHub repository with runnable source (`10/10` passing unit tests), 5 inspectable task packages, `validation_summary.json`, `validation_dashboard.html`, `TECHNICAL_REPORT.md`, and end-to-end demo video.
+- **Metrics Summary:** `5/5` Harbor Lint PASS · `10/10` repeatable worktree + **5/5 live Docker `nop=0.0` & `oracle=1.0`** across `1,930` regression checks · `34/34` (100%) AST mutants killed · `max_instruction_jaccard = 0.2129`
+- **Deliverables:** Public GitHub repository with runnable source (`10/10` passing unit tests), 5 inspectable task packages, `validation_summary.json`, `VALIDATION_EVIDENCE.md`, `validation_dashboard.html`, `TECHNICAL_REPORT.md`, `DeepThink_Submission_Deck.pdf`, and `DeepThink_Demo_Video.mp4`.
 
 ---
 

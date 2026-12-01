@@ -44,13 +44,13 @@ Local Repo (pallets/click @ cf19179e8e2f)
 
 ## Generated Verified Task Suite (`pallets/click` @ `8.5.1`)
 
-| Task ID | Subsystem | Category | `fail_to_pass` | `pass_to_pass` | `nop` Reward (2x) | `oracle` Reward (2x) | AST Mutation Score | Harbor Lint |
-|---|---|---|---:|---:|---:|---:|---:|---|
-| `click-option-conflicts-with` | `parameter_parsing_and_constraints` | `cross_parameter_validation` | 4 | 817 | `0.0 / 0.0` | `1.0 / 1.0` | `8/8 (100%)` | PASS |
-| `click-ip-network-param-type` | `type_conversion_and_validation` | `domain_param_type_normalization` | 3 | 71 | `0.0 / 0.0` | `1.0 / 1.0` | `8/8 (100%)` | PASS |
-| `click-help-examples-section` | `help_and_terminal_formatting` | `help_output_formatting` | 3 | 179 | `0.0 / 0.0` | `1.0 / 1.0` | `2/2 (100%)` | PASS |
-| `click-group-command-aliases` | `decorators_and_command_composition` | `command_routing_and_dispatch` | 3 | 129 | `0.0 / 0.0` | `1.0 / 1.0` | `8/8 (100%)` | PASS |
-| `click-choice-completion-descriptions` | `shell_completion_and_testing` | `shell_completion_metadata_and_filtering` | 3 | 734 | `0.0 / 0.0` | `1.0 / 1.0` | `8/8 (100%)` | PASS |
+| Task ID | Subsystem | Category | `fail_to_pass` | `pass_to_pass` | `nop` Reward (2x) | `oracle` Reward (2x) | Docker (`nop`/`oracle`) | AST Mutation Score | Harbor Lint |
+|---|---|---|---:|---:|---:|---:|---|---:|---|
+| `click-option-conflicts-with` | `parameter_parsing_and_constraints` | `cross_parameter_validation` | 4 | 817 | `0.0 / 0.0` | `1.0 / 1.0` | `0.0 / 1.0` | `8/8 (100%)` | PASS |
+| `click-ip-network-param-type` | `type_conversion_and_validation` | `domain_param_type_normalization` | 3 | 71 | `0.0 / 0.0` | `1.0 / 1.0` | `0.0 / 1.0` | `8/8 (100%)` | PASS |
+| `click-help-examples-section` | `help_and_terminal_formatting` | `help_output_formatting` | 3 | 179 | `0.0 / 0.0` | `1.0 / 1.0` | `0.0 / 1.0` | `2/2 (100%)` | PASS |
+| `click-group-command-aliases` | `decorators_and_command_composition` | `command_routing_and_dispatch` | 3 | 129 | `0.0 / 0.0` | `1.0 / 1.0` | `0.0 / 1.0` | `8/8 (100%)` | PASS |
+| `click-choice-completion-descriptions` | `shell_completion_and_testing` | `shell_completion_metadata_and_filtering` | 3 | 734 | `0.0 / 0.0` | `1.0 / 1.0` | `0.0 / 1.0` | `8/8 (100%)` | PASS |
 
 - **Variation Metrics (`generated_tasks/variation_report.json`):** `5/5` unique subsystems, `5/5` unique feature categories, `22` distinct modified symbols, `avg_instruction_jaccard = 0.1581`, `max_instruction_jaccard = 0.2129`, `max_symbol_jaccard = 0.0`.
 - **Total Regression Guard Checks:** `1,930` (`pass_to_pass` across 5 tasks) · **Total AST Mutants Killed:** `34/34 (100%)`.
