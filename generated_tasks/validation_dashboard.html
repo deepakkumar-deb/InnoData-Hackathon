@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeepThink Coding Task Factory — Harbor Validation Dashboard</title>
+<style>
+  :root { --navy:#0a192f; --blue:#196eb6; --orange:#d97706; --bg:#f4f7fb; --card:#ffffff; --border:#dbe4ef; --text:#0f172a; --muted:#475569; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { background:linear-gradient(110deg, #06101f 0%, #0d2b4e 70%, #196eb6 100%); color:#fff; padding:22px 32px; border-bottom:4px solid var(--orange); }
+  header h1 { margin:0 0 6px; font-size:24px; }
+  header .sub { font-size:13px; color:#cbd5e1; }
+  header code { background:rgba(255,255,255,0.16); color:#ffffff; }
+  main { max-width:1280px; margin:24px auto 48px; padding:0 24px; }
+  .kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:20px; }
+  @media (max-width:800px) { .kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  .kpi { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--blue); border-radius:10px; padding:16px; }
+  .kpi.orange { border-top-color:var(--orange); }
+  .kpi .val { font-size:26px; font-weight:700; color:var(--navy); }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+  h2 { margin:0 0 12px; font-size:18px; color:var(--navy); }
+  h4 { margin:0 0 8px; font-size:13px; color:var(--navy); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { background:#f1f5f9; color:var(--navy); font-weight:600; }
+  code { font-family: Consolas, "Courier New", monospace; font-size:12px; background:#f1f5f9; padding:1px 4px; border-radius:4px; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .pill.ok { background:#dcfce7; color:#166534; }
+  .pill.warn { background:#fef3c7; color:#92400e; }
+  .pill.bad { background:#fee2e2; color:#991b1b; }
+  .tag { display:inline-block; background:#e0f2fe; color:#0369a1; font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .tag-soft { background:#f1f5f9; color:#334155; }
+  .task-card { background:var(--card); border:1px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .task-card summary { cursor:pointer; padding:14px 18px; display:flex; align-items:center; flex-wrap:wrap; gap:6px; background:#fafcff; list-style:none; }
+  .task-card summary:hover { background:#f0f6ff; }
+  .task-title { font-weight:700; font-size:14px; color:var(--navy); }
+  .badges { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+  .task-body { padding:16px 18px; border-top:1px solid var(--border); }
+  .cols-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:900px) { .cols-2 { grid-template-columns:1fr; } }
+  .code-box, .diff-box { background:#0b1220; color:#e2e8f0; border-radius:8px; padding:12px; font-family:Consolas, monospace; font-size:12px; max-height:320px; overflow:auto; white-space:pre-wrap; margin:0; }
+  .diff-line { white-space:pre; }
+  .diff-add { background:rgba(34,197,94,0.18); color:#86efac; }
+  .diff-del { background:rgba(239,68,68,0.18); color:#fca5a5; }
+  .diff-hunk { color:#38bdf8; font-weight:700; }
+  .diff-hdr { color:#94a3b8; }
+  .node-list { margin:0; padding-left:18px; font-size:12px; max-height:180px; overflow:auto; }
+  .node-list li { margin-bottom:3px; }
+  .muted { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Innodata AI Hackathon — Coding Task Factory Dashboard</h1>
+  <div class="sub">Team <strong>DeepThink</strong> (Deepak Kumar &amp; Shivansh Gautam) &middot; Repo: <code>https://github.com/pallets/click.git</code> @ <code>cf19179e8e2f</code> &middot; Mode: <code>blueprint</code> (ast-blueprint-catalog-v1)</div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><div class="val">5 / 5</div><div class="lbl">Harbor v0.25.x Tasks Valid</div></div>
+    <div class="kpi orange"><div class="val">5 / 5</div><div class="lbl">Distinct Subsystems (max Jaccard 0.2129)</div></div>
+    <div class="kpi"><div class="val">34 / 34 (100%)</div><div class="lbl">AST Mutants Killed</div></div>
+    <div class="kpi orange"><div class="val">1930</div><div class="lbl">Regression Guard Checks (max sym overlap 0.0)</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Harbor Task Validation &amp; Mutation Matrix</h2>
+    <table>
+      <thead><tr><th>Task ID</th><th>Harbor Lint</th><th>nop (2x)</th><th>oracle (2x)</th><th>f2p</th><th>p2p</th><th>AST Mutants</th><th>Execution</th><th>Status</th></tr></thead>
+      <tbody><tr><td><strong>click-choice-completion-descriptions</strong></td><td><span class='pill ok'>PASS</span></td><td>0.0 / 0.0</td><td>1.0 / 1.0</td><td>3</td><td>734</td><td>8/8 (100%)</td><td>Worktree verified</td><td><span class='pill ok'>VALID</span></td></tr>
+<tr><td><strong>click-group-command-aliases</strong></td><td><span class='pill ok'>PASS</span></td><td>0.0 / 0.0</td><td>1.0 / 1.0</td><td>3</td><td>129</td><td>8/8 (100%)</td><td>Worktree verified</td><td><span class='pill ok'>VALID</span></td></tr>
+<tr><td><strong>click-help-examples-section</strong></td><td><span class='pill ok'>PASS</span></td><td>0.0 / 0.0</td><td>1.0 / 1.0</td><td>3</td><td>179</td><td>2/2 (100%)</td><td>Worktree verified</td><td><span class='pill ok'>VALID</span></td></tr>
+<tr><td><strong>click-ip-network-param-type</strong></td><td><span class='pill ok'>PASS</span></td><td>0.0 / 0.0</td><td>1.0 / 1.0</td><td>3</td><td>71</td><td>8/8 (100%)</td><td>Worktree verified</td><td><span class='pill ok'>VALID</span></td></tr>
+<tr><td><strong>click-option-conflicts-with</strong></td><td><span class='pill ok'>PASS</span></td><td>0.0 / 0.0</td><td>1.0 / 1.0</td><td>4</td><td>817</td><td>8/8 (100%)</td><td>Worktree verified</td><td><span class='pill ok'>VALID</span></td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel"><h2>AI Agent Benchmark Scoreboard</h2><table><thead><tr><th>Agent / Solver</th><th>Tasks</th><th>Mean Reward</th><th>Full Pass (1.0)</th><th>Partial Credit</th><th>Zero (0.0)</th><th>Avg Time</th></tr></thead><tbody><tr><td><strong>nop</strong></td><td>5</td><td><span class='pill bad'>0.0000</span></td><td>0</td><td>0</td><td>5</td><td>3.65s</td></tr>
+<tr><td><strong>oracle</strong></td><td>5</td><td><span class='pill ok'>1.0000</span></td><td>5</td><td>0</td><td>0</td><td>3.30s</td></tr></tbody></table></section>
+
+  <section>
+    <h2 style="margin:18px 0 12px;">Inspect Generated Task Packages (Click to Expand Diffs, Tests &amp; Mutants)</h2>
+    
+    <details class="task-card">
+      <summary>
+        <span class="task-title">click-choice-completion-descriptions</span>
+        <span class="tag">shell_completion_and_testing</span>
+        <span class="tag tag-soft">shell_completion_metadata_and_filtering</span>
+        <span class="tag tag-soft">blueprint:ast-blueprint-catalog-v1</span>
+        <span class="badges">
+          <span class="pill ok">Lint: PASS</span>
+          <span class="pill ok">nop: 0.0 / 0.0</span>
+          <span class="pill ok">oracle: 1.0 / 1.0</span>
+          <span class="pill ok">Mutants: 8/8 (100%)</span>
+        </span>
+      </summary>
+      <div class="task-body">
+        <div class="cols-2">
+          <div>
+            <h4>Specification (<code>instruction.md</code>)</h4>
+            <pre class="code-box"># Feature: Per-Choice Completion Descriptions (`Choice` Metadata in Shell Completion)
+
+## Goal
+Extend `click.Choice` so developers can attach per-choice help descriptions (either by passing a mapping as `choices` or via an explicit `descriptions` mapping) and surface those descriptions on `CompletionItem.help` during shell completion.
+
+## Requirements
+1. **`Choice.__init__` (`src/click/types.py`)**:
+   - Update signature:
+     `def __init__(self, choices: cabc.Iterable[_ValueT_co] | cabc.Mapping[_ValueT_co, str], case_sensitive: bool = True, descriptions: cabc.Mapping[_ValueT_co, str] | None = None) -&gt; None`
+   - Preserve `self.choices = tuple(choices)` (for a `Mapping`, `tuple(choices)` captures its keys in insertion order, preserving backward compatibility).
+   - Store `self.descriptions: dict[_ValueT_co, str]`:
+     - If `isinstance(choices, cabc.Mapping)`, initialize descriptions from `{k: str(v) for k, v in choices.items() if v}` (skipping empty strings).
+     - If `descriptions is not None`, update/override with `{k: str(v) for k, v in descriptions.items() if v}`.
+   - Keep `Choice.to_info_dict()` returning the exact existing keys (`choices`, `case_sensitive`, `param_type`, `name`) so existing introspection schemas remain untouched.
+2. **Completion Integration (`Choice.shell_complete` &amp; `Choice.get_description`)**:
+   - Add `def get_description(self, choice: object, ctx: Context | None = None) -&gt; str | None` to look up the description for a choice (supporting direct key lookup and normalized lookup when `case_sensitive=False`).
+   - Update `Choice.shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -&gt; list[CompletionItem]`:
+     - Match choices identically to existing behavior (`case_sensitive` vs case-insensitive prefix matching).
+     - For each matched choice, attach `help=self.get_description(original_choice, ctx)` to the returned `CompletionItem(normalized_value, help=...)`.
+     - Ensure that when no description was provided for a choice, `CompletionItem.help` remains `None`.
+</pre>
+          </div>
+          <div>
+            <h4>Verified Unified Diff (<code>solution/reference.patch</code>)</h4>
+            <div class="diff-box"><div class="diff-line diff-hdr">diff --git a/src/click/types.py b/src/click/types.py</div>
+<div class="diff-line diff-hdr">index b6e98a9..8eb0c07 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/types.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/types.py</div>
+<div class="diff-line diff-hunk">@@ -371,12 +371,25 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     choices: tuple[_ValueT_co, ...]</div>
+<div class="diff-line diff-ctx">     case_sensitive: bool</div>
+<div class="diff-line diff-add">+    descriptions: dict[_ValueT_co, str]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def __init__(</div>
+<div class="diff-line diff-del">-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True</div>
+<div class="diff-line diff-add">+        self,</div>
+<div class="diff-line diff-add">+        choices: cabc.Iterable[_ValueT_co] | cabc.Mapping[_ValueT_co, str],</div>
+<div class="diff-line diff-add">+        case_sensitive: bool = True,</div>
+<div class="diff-line diff-add">+        descriptions: cabc.Mapping[_ValueT_co, str] | None = None,</div>
+<div class="diff-line diff-ctx">     ) -&gt; None:</div>
+<div class="diff-line diff-ctx">         self.choices = tuple(choices)</div>
+<div class="diff-line diff-ctx">         self.case_sensitive = case_sensitive</div>
+<div class="diff-line diff-add">+        self.descriptions = {}</div>
+<div class="diff-line diff-add">+        if isinstance(choices, cabc.Mapping):</div>
+<div class="diff-line diff-add">+            for key, desc in choices.items():</div>
+<div class="diff-line diff-add">+                if desc:</div>
+<div class="diff-line diff-add">+                    self.descriptions[key] = str(desc)</div>
+<div class="diff-line diff-add">+        if descriptions is not None:</div>
+<div class="diff-line diff-add">+            for key, desc in descriptions.items():</div>
+<div class="diff-line diff-add">+                if desc:</div>
+<div class="diff-line diff-add">+                    self.descriptions[key] = str(desc)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def to_info_dict(self) -&gt; ChoiceInfoDict[_ValueT_co]:</div>
+<div class="diff-line diff-ctx">         return {</div>
+<div class="diff-line diff-hunk">@@ -492,6 +505,18 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):</div>
+<div class="diff-line diff-ctx">     def __repr__(self) -&gt; str:</div>
+<div class="diff-line diff-ctx">         return _(&quot;Choice({choices})&quot;).format(choices=list(self.choices))</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+    def get_description(</div>
+<div class="diff-line diff-add">+        self, choice: object, ctx: Context | None = None</div>
+<div class="diff-line diff-add">+    ) -&gt; str | None:</div>
+<div class="diff-line diff-add">+        &quot;&quot;&quot;Return the optional description configured for ``choice``.&quot;&quot;&quot;</div>
+<div class="diff-line diff-add">+        if choice in self.descriptions:</div>
+<div class="diff-line diff-add">+            return self.descriptions[choice]  # type: ignore[index]</div>
+<div class="diff-line diff-add">+        target = self.normalize_choice(choice, ctx)</div>
+<div class="diff-line diff-add">+        for key, desc in self.descriptions.items():</div>
+<div class="diff-line diff-add">+            if self.normalize_choice(key, ctx) == target:</div>
+<div class="diff-line diff-add">+                return desc</div>
+<div class="diff-line diff-add">+        return None</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">     def shell_complete(</div>
+<div class="diff-line diff-ctx">         self, ctx: Context, param: Parameter, incomplete: str</div>
+<div class="diff-line diff-ctx">     ) -&gt; list[CompletionItem]:</div>
+<div class="diff-line diff-hunk">@@ -505,14 +530,25 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;</div>
+<div class="diff-line diff-ctx">         from click.shell_completion import CompletionItem</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-del">-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]</div>
+<div class="diff-line diff-add">+        pairs = [</div>
+<div class="diff-line diff-add">+            (choice, self.normalize_choice(choice, ctx)) for choice in self.choices</div>
+<div class="diff-line diff-add">+        ]</div>
+<div class="diff-line diff-ctx">         if self.case_sensitive:</div>
+<div class="diff-line diff-del">-            matched = (c for c in str_choices if c.startswith(incomplete))</div>
+<div class="diff-line diff-add">+            matched = [</div>
+<div class="diff-line diff-add">+                (orig, normed) for orig, normed in pairs if normed.startswith(incomplete)</div>
+<div class="diff-line diff-add">+            ]</div>
+<div class="diff-line diff-ctx">         else:</div>
+<div class="diff-line diff-del">-            incomplete = incomplete.lower()</div>
+<div class="diff-line diff-del">-            matched = (c for c in str_choices if c.lower().startswith(incomplete))</div>
+<div class="diff-line diff-add">+            incomplete_low = incomplete.lower()</div>
+<div class="diff-line diff-add">+            matched = [</div>
+<div class="diff-line diff-add">+                (orig, normed)</div>
+<div class="diff-line diff-add">+                for orig, normed in pairs</div>
+<div class="diff-line diff-add">+                if normed.lower().startswith(incomplete_low)</div>
+<div class="diff-line diff-add">+            ]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-del">-        return [CompletionItem(c) for c in matched]</div>
+<div class="diff-line diff-add">+        return [</div>
+<div class="diff-line diff-add">+            CompletionItem(normed, help=self.get_description(orig, ctx))</div>
+<div class="diff-line diff-add">+            for orig, normed in matched</div>
+<div class="diff-line diff-add">+        ]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx"> class DateTimeInfoDict(ParamTypeInfoDict):</div></div>
+          </div>
+        </div>
+        <div class="cols-2" style="margin-top:14px;">
+          <div>
+            <h4>Feature Tests (<code>fail_to_pass.json</code>: 3)</h4>
+            <ul class="node-list"><li><code>tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions</code></li><li><code>tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive</code></li><li><code>tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict</code></li></ul>
+          </div>
+          <div>
+            <h4>Regression Guard (<code>pass_to_pass.json</code>: 734)</h4>
+            <ul class="node-list"><li><code>tests/test_shell_completion.py::test_command</code></li><li><code>tests/test_shell_completion.py::test_group</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args0--expect0]</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args1--expect1]</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args2--expect2]</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args3---expect3]</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args4--expect4]</code></li><li><code>tests/test_shell_completion.py::test_nested_group[args5---expect5]</code></li><li><code>tests/test_shell_completion.py::test_group_command_same_option</code></li><li><code>tests/test_shell_completion.py::test_chained</code></li><li><code>tests/test_shell_completion.py::test_help_option</code></li><li><code>tests/test_shell_completion.py::test_argument_order</code></li><li class='muted'>... and 722 more regression checks</li></ul>
+          </div>
+        </div>
+        <h4 style="margin-top:16px;">AST Mutation Kill Matrix (8/8 (100%))</h4>
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>M01</code></td><td><code>src/click/types.py:385</code></td><td><code>negate_branch</code></td><td>Negate if condition: `isinstance(choices, cabc.Mapping)` -&gt; `not (isinstance(choices, cabc.Mapping))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M02</code></td><td><code>src/click/types.py:389</code></td><td><code>negate_branch</code></td><td>Negate if condition: `descriptions is not None` -&gt; `not (descriptions is not None)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M03</code></td><td><code>src/click/types.py:512</code></td><td><code>negate_branch</code></td><td>Negate if condition: `choice in self.descriptions` -&gt; `not (choice in self.descriptions)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M04</code></td><td><code>src/click/types.py:379</code></td><td><code>flip_bool</code></td><td>Flip boolean constant `True` -&gt; `False`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M05</code></td><td><code>src/click/types.py:389</code></td><td><code>flip_comparison</code></td><td>Swap comparison: `descriptions is not None` -&gt; `descriptions is None`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M06</code></td><td><code>src/click/types.py:512</code></td><td><code>flip_comparison</code></td><td>Swap comparison: `choice in self.descriptions` -&gt; `choice not in self.descriptions`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M07</code></td><td><code>src/click/types.py:516</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.normalize_choice(key, ctx) == target` -&gt; `not (self.normalize_choice(key, ctx) == target)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M08</code></td><td><code>src/click/types.py:387</code></td><td><code>negate_branch</code></td><td>Negate if condition: `desc` -&gt; `not (desc)`</td><td><span class='pill ok'>KILLED</span></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    
+
+    <details class="task-card">
+      <summary>
+        <span class="task-title">click-group-command-aliases</span>
+        <span class="tag">decorators_and_command_composition</span>
+        <span class="tag tag-soft">command_routing_and_dispatch</span>
+        <span class="tag tag-soft">blueprint:ast-blueprint-catalog-v1</span>
+        <span class="badges">
+          <span class="pill ok">Lint: PASS</span>
+          <span class="pill ok">nop: 0.0 / 0.0</span>
+          <span class="pill ok">oracle: 1.0 / 1.0</span>
+          <span class="pill ok">Mutants: 8/8 (100%)</span>
+        </span>
+      </summary>
+      <div class="task-body">
+        <div class="cols-2">
+          <div>
+            <h4>Specification (<code>instruction.md</code>)</h4>
+            <pre class="code-box"># Feature: First-Class Subcommand Aliases on `Group`
+
+## Goal
+Add native subcommand alias registration, dispatch, validation, and help display to `click.Group`.
+
+## Requirements
+1. **`Group.add_command` &amp; Decorator Support (`src/click/core.py`)**:
+   - Update `Group.__init__` to track aliases (`self._aliases: dict[str, str] = {}` and `self._command_aliases: dict[str, list[str]] = {}`).
+   - Update `Group.add_command(self, cmd: Command, name: str | None = None, aliases: cabc.Sequence[str] | None = None) -&gt; None`:
+     - Register each alias pointing to the canonical command `name`.
+     - Raise `ValueError` if:
+       - an alias is empty or whitespace-only,
+       - an alias equals `name`,
+       - an alias collides with any existing registered canonical command name in `self.commands`, or
+       - an alias is already registered for a different command.
+   - Update `Group.command(...)` and `Group.group(...)` decorators to accept `aliases` (popping `aliases` from `kwargs` and forwarding it to `self.add_command(cmd, aliases=aliases)`).
+2. **Command Resolution &amp; Dispatch (`Group.get_command`, `Group.resolve_command`)**:
+   - `Group.get_command(self, ctx: Context, cmd_name: str) -&gt; Command | None`: return `self.commands.get(cmd_name)` if present, otherwise resolve `canonical = self._aliases.get(cmd_name)` and return `self.commands.get(canonical)` if present.
+   - `Group.resolve_command(self, ctx: Context, args: list[str])`: resolve commands (and aliases, including via `ctx.token_normalize_func`), returning `(canonical_name, cmd, rest)` where `canonical_name` is the canonical command name (`self._aliases.get(cmd_name, cmd_name)`) so `ctx.invoked_subcommand` is normalized to the canonical name.
+   - When raising `NoSuchCommand`, include both canonical names and registered aliases in `possibilities`.
+3. **Help Formatting (`Group.list_commands`, `Group.format_commands`)**:
+   - `Group.list_commands(self, ctx: Context)` must still return only canonical command names (do not duplicate commands in the Commands list).
+   - In `Group.format_commands(self, ctx: Context, formatter: HelpFormatter)`, display any aliases beside the canonical name as `&lt;name&gt; (&lt;alias1&gt;, &lt;alias2&gt;)`, adjusting the width calculation for `limit` so descriptions wrap cleanly.
+</pre>
+          </div>
+          <div>
+            <h4>Verified Unified Diff (<code>solution/reference.patch</code>)</h4>
+            <div class="diff-box"><div class="diff-line diff-hdr">diff --git a/src/click/core.py b/src/click/core.py</div>
+<div class="diff-line diff-hdr">index e4b6b57..119edeb 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/core.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/core.py</div>
+<div class="diff-line diff-hunk">@@ -1726,6 +1726,8 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">     subcommand_metavar: str</div>
+<div class="diff-line diff-ctx">     chain: bool</div>
+<div class="diff-line diff-ctx">     _result_callback: t.Callable[..., t.Any] | None</div>
+<div class="diff-line diff-add">+    _aliases: dict[str, str]</div>
+<div class="diff-line diff-add">+    _command_aliases: dict[str, list[str]]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def __init__(</div>
+<div class="diff-line diff-ctx">         self,</div>
+<div class="diff-line diff-hunk">@@ -1749,6 +1751,8 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         #: The registered subcommands by their exported names.</div>
+<div class="diff-line diff-ctx">         self.commands = commands</div>
+<div class="diff-line diff-add">+        self._aliases = {}</div>
+<div class="diff-line diff-add">+        self._command_aliases = {}</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         if no_args_is_help is None:</div>
+<div class="diff-line diff-ctx">             no_args_is_help = not invoke_without_command</div>
+<div class="diff-line diff-hunk">@@ -1800,7 +1804,12 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">         info_dict.update(commands=commands, chain=self.chain)</div>
+<div class="diff-line diff-ctx">         return info_dict</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-del">-    def add_command(self, cmd: Command, name: str | None = None) -&gt; None:</div>
+<div class="diff-line diff-add">+    def add_command(</div>
+<div class="diff-line diff-add">+        self,</div>
+<div class="diff-line diff-add">+        cmd: Command,</div>
+<div class="diff-line diff-add">+        name: str | None = None,</div>
+<div class="diff-line diff-add">+        aliases: cabc.Sequence[str] | None = None,</div>
+<div class="diff-line diff-add">+    ) -&gt; None:</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Registers another :class:`Command` with this group.  If the name</div>
+<div class="diff-line diff-ctx">         is not provided, the name of the command is used.</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;</div>
+<div class="diff-line diff-hunk">@@ -1808,7 +1817,39 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">         if name is None:</div>
+<div class="diff-line diff-ctx">             raise TypeError(&quot;Command has no name.&quot;)</div>
+<div class="diff-line diff-ctx">         _check_nested_chain(self, name, cmd, register=True)</div>
+<div class="diff-line diff-add">+        if name in self._aliases:</div>
+<div class="diff-line diff-add">+            raise ValueError(</div>
+<div class="diff-line diff-add">+                f&quot;Command name {name!r} conflicts with an existing alias.&quot;</div>
+<div class="diff-line diff-add">+            )</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        clean_aliases: list[str] = []</div>
+<div class="diff-line diff-add">+        for raw_alias in aliases or ():</div>
+<div class="diff-line diff-add">+            alias = raw_alias.strip()</div>
+<div class="diff-line diff-add">+            if not alias:</div>
+<div class="diff-line diff-add">+                raise ValueError(&quot;Command alias must not be empty.&quot;)</div>
+<div class="diff-line diff-add">+            if alias == name:</div>
+<div class="diff-line diff-add">+                raise ValueError(</div>
+<div class="diff-line diff-add">+                    f&quot;Command {name!r} cannot register itself as an alias.&quot;</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+            if alias in self.commands:</div>
+<div class="diff-line diff-add">+                raise ValueError(</div>
+<div class="diff-line diff-add">+                    f&quot;Alias {alias!r} conflicts with existing command {alias!r}.&quot;</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+            existing_target = self._aliases.get(alias)</div>
+<div class="diff-line diff-add">+            if existing_target is not None and existing_target != name:</div>
+<div class="diff-line diff-add">+                raise ValueError(</div>
+<div class="diff-line diff-add">+                    f&quot;Alias {alias!r} is already registered for {existing_target!r}.&quot;</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+            if alias not in clean_aliases:</div>
+<div class="diff-line diff-add">+                clean_aliases.append(alias)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">         self.commands[name] = cmd</div>
+<div class="diff-line diff-add">+        if clean_aliases:</div>
+<div class="diff-line diff-add">+            stored = self._command_aliases.setdefault(name, [])</div>
+<div class="diff-line diff-add">+            for alias in clean_aliases:</div>
+<div class="diff-line diff-add">+                self._aliases[alias] = name</div>
+<div class="diff-line diff-add">+                if alias not in stored:</div>
+<div class="diff-line diff-add">+                    stored.append(alias)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     @t.overload</div>
+<div class="diff-line diff-ctx">     def command(self, __func: t.Callable[..., t.Any]) -&gt; Command: ...</div>
+<div class="diff-line diff-hunk">@@ -1849,9 +1890,11 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">         if self.command_class and kwargs.get(&quot;cls&quot;) is None:</div>
+<div class="diff-line diff-ctx">             kwargs[&quot;cls&quot;] = self.command_class</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+        aliases = kwargs.pop(&quot;aliases&quot;, None)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">         def decorator(f: t.Callable[..., t.Any]) -&gt; Command:</div>
+<div class="diff-line diff-ctx">             cmd: Command = command(*args, **kwargs)(f)</div>
+<div class="diff-line diff-del">-            self.add_command(cmd)</div>
+<div class="diff-line diff-add">+            self.add_command(cmd, aliases=aliases)</div>
+<div class="diff-line diff-ctx">             return cmd</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         if func is not None:</div>
+<div class="diff-line diff-hunk">@@ -1901,9 +1944,11 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">             else:</div>
+<div class="diff-line diff-ctx">                 kwargs[&quot;cls&quot;] = self.group_class</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+        aliases = kwargs.pop(&quot;aliases&quot;, None)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">         def decorator(f: t.Callable[..., t.Any]) -&gt; Group:</div>
+<div class="diff-line diff-ctx">             cmd: Group = group(*args, **kwargs)(f)</div>
+<div class="diff-line diff-del">-            self.add_command(cmd)</div>
+<div class="diff-line diff-add">+            self.add_command(cmd, aliases=aliases)</div>
+<div class="diff-line diff-ctx">             return cmd</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         if func is not None:</div>
+<div class="diff-line diff-hunk">@@ -1960,7 +2005,13 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Given a context and a command name, this returns a :class:`Command`</div>
+<div class="diff-line diff-ctx">         object if it exists or returns ``None``.</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;</div>
+<div class="diff-line diff-del">-        return self.commands.get(cmd_name)</div>
+<div class="diff-line diff-add">+        cmd = self.commands.get(cmd_name)</div>
+<div class="diff-line diff-add">+        if cmd is not None:</div>
+<div class="diff-line diff-add">+            return cmd</div>
+<div class="diff-line diff-add">+        canonical = self._aliases.get(cmd_name)</div>
+<div class="diff-line diff-add">+        if canonical is not None:</div>
+<div class="diff-line diff-add">+            return self.commands.get(canonical)</div>
+<div class="diff-line diff-add">+        return None</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def list_commands(self, ctx: Context) -&gt; list[str]:</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Returns a list of subcommand names in the order they should appear.&quot;&quot;&quot;</div>
+<div class="diff-line diff-hunk">@@ -1992,12 +2043,20 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         # allow for 3 times the default spacing</div>
+<div class="diff-line diff-ctx">         if len(commands):</div>
+<div class="diff-line diff-del">-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)</div>
+<div class="diff-line diff-add">+            labeled: list[tuple[str, Command]] = []</div>
+<div class="diff-line diff-add">+            for subcommand, cmd in commands:</div>
+<div class="diff-line diff-add">+                aliases = self._command_aliases.get(subcommand)</div>
+<div class="diff-line diff-add">+                label = (</div>
+<div class="diff-line diff-add">+                    f&quot;{subcommand} ({&#x27;, &#x27;.join(aliases)})&quot; if aliases else subcommand</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+                labeled.append((label, cmd))</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+            limit = formatter.width - 6 - max(len(label) for label, _ in labeled)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">             rows = []</div>
+<div class="diff-line diff-del">-            for subcommand, cmd in commands:</div>
+<div class="diff-line diff-add">+            for label, cmd in labeled:</div>
+<div class="diff-line diff-ctx">                 help = cmd.get_short_help_str(limit)</div>
+<div class="diff-line diff-del">-                rows.append((subcommand, help))</div>
+<div class="diff-line diff-add">+                rows.append((label, help))</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">             if rows:</div>
+<div class="diff-line diff-ctx">                 with formatter.section(_(&quot;Commands&quot;)):</div>
+<div class="diff-line diff-hunk">@@ -2108,8 +2167,10 @@ class Group(Command):</div>
+<div class="diff-line diff-ctx">         if cmd is None and not ctx.resilient_parsing:</div>
+<div class="diff-line diff-ctx">             if _split_opt(cmd_name)[0]:</div>
+<div class="diff-line diff-ctx">                 self.parse_args(ctx, args)</div>
+<div class="diff-line diff-del">-            raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)</div>
+<div class="diff-line diff-del">-        return cmd_name if cmd else None, cmd, args[1:]</div>
+<div class="diff-line diff-add">+            possibilities = [*self.commands, *self._aliases]</div>
+<div class="diff-line diff-add">+            raise NoSuchCommand(cmd_name, possibilities=possibilities, ctx=ctx)</div>
+<div class="diff-line diff-add">+        resolved_name = self._aliases.get(cmd_name, cmd_name) if cmd else None</div>
+<div class="diff-line diff-add">+        return resolved_name, cmd, args[1:]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def shell_complete(self, ctx: Context, incomplete: str) -&gt; list[CompletionItem]:</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Return a list of completions for the incomplete value. Looks</div></div>
+          </div>
+        </div>
+        <div class="cols-2" style="margin-top:14px;">
+          <div>
+            <h4>Feature Tests (<code>fail_to_pass.json</code>: 3)</h4>
+            <ul class="node-list"><li><code>tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name</code></li><li><code>tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates</code></li><li><code>tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors</code></li></ul>
+          </div>
+          <div>
+            <h4>Regression Guard (<code>pass_to_pass.json</code>: 129)</h4>
+            <ul class="node-list"><li><code>tests/test_commands.py::test_other_command_invoke</code></li><li><code>tests/test_commands.py::test_other_command_forward</code></li><li><code>tests/test_commands.py::test_forwarded_params_consistency</code></li><li><code>tests/test_commands.py::test_auto_shorthelp</code></li><li><code>tests/test_commands.py::test_command_no_args_is_help</code></li><li><code>tests/test_commands.py::test_default_maps</code></li><li><code>tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.]</code></li><li><code>tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]</code></li><li><code>tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\nmove\n]</code></li><li><code>tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]</code></li><li><code>tests/test_commands.py::test_custom_parser</code></li><li><code>tests/test_commands.py::test_object_propagation</code></li><li class='muted'>... and 117 more regression checks</li></ul>
+          </div>
+        </div>
+        <h4 style="margin-top:16px;">AST Mutation Kill Matrix (8/8 (100%))</h4>
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>M01</code></td><td><code>src/click/core.py:1820</code></td><td><code>negate_branch</code></td><td>Negate if condition: `name in self._aliases` -&gt; `not (name in self._aliases)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M02</code></td><td><code>src/click/core.py:1847</code></td><td><code>negate_branch</code></td><td>Negate if condition: `clean_aliases` -&gt; `not (clean_aliases)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M03</code></td><td><code>src/click/core.py:2009</code></td><td><code>negate_branch</code></td><td>Negate if condition: `cmd is not None` -&gt; `not (cmd is not None)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M04</code></td><td><code>src/click/core.py:2012</code></td><td><code>negate_branch</code></td><td>Negate if condition: `canonical is not None` -&gt; `not (canonical is not None)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M05</code></td><td><code>src/click/core.py:1820</code></td><td><code>flip_comparison</code></td><td>Swap comparison: `name in self._aliases` -&gt; `name not in self._aliases`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M06</code></td><td><code>src/click/core.py:1821</code></td><td><code>drop_raise</code></td><td>Suppress exception raise: `raise ValueError(f&#x27;Command name {name!r} conflicts with an existing alias.&#x27;)` -&gt; `pass`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M07</code></td><td><code>src/click/core.py:1826</code></td><td><code>flip_bool_op</code></td><td>Replace `or` with `and`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M08</code></td><td><code>src/click/core.py:1828</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not alias` -&gt; `not (not alias)`</td><td><span class='pill ok'>KILLED</span></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    
+
+    <details class="task-card">
+      <summary>
+        <span class="task-title">click-help-examples-section</span>
+        <span class="tag">help_and_terminal_formatting</span>
+        <span class="tag tag-soft">help_output_formatting</span>
+        <span class="tag tag-soft">blueprint:ast-blueprint-catalog-v1</span>
+        <span class="badges">
+          <span class="pill ok">Lint: PASS</span>
+          <span class="pill ok">nop: 0.0 / 0.0</span>
+          <span class="pill ok">oracle: 1.0 / 1.0</span>
+          <span class="pill ok">Mutants: 2/2 (100%)</span>
+        </span>
+      </summary>
+      <div class="task-body">
+        <div class="cols-2">
+          <div>
+            <h4>Specification (<code>instruction.md</code>)</h4>
+            <pre class="code-box"># Feature: Structured `Examples` Help Section (`HelpFormatter.write_examples` &amp; `Command.examples`)
+
+## Goal
+Allow Click commands and `HelpFormatter` to render a structured, width-wrapped `Examples:` help section cleanly separated from the main help text and epilog.
+
+## Requirements
+1. **`HelpFormatter.write_examples` (`src/click/formatting.py`)**:
+   - Add method:
+     `def write_examples(self, examples: cabc.Sequence[tuple[str, str]], title: str = &quot;Examples&quot;) -&gt; None`
+   - If `examples` is empty, do nothing (do not emit a blank heading).
+   - Otherwise, open `with self.section(_(title)):` and format each `(command_text, description)` row using `self.write_dl(...)` where the first column prefixes `$ ` onto `command_text` (unless `command_text` already starts with `$ `) and the second column is `description` (wrapped cleanly to `self.width`).
+2. **`Command.examples` Integration (`src/click/core.py`)**:
+   - Add optional `examples: cabc.Sequence[tuple[str, str]] | None = None` to `Command.__init__`, storing `self.examples: list[tuple[str, str]] = list(examples) if examples else []`.
+   - Add method `Command.format_examples(self, ctx: Context, formatter: HelpFormatter) -&gt; None` which delegates to `formatter.write_examples(self.examples)` when `self.examples` is non-empty.
+   - Update `Command.format_help(self, ctx: Context, formatter: HelpFormatter)` to invoke `self.format_examples(ctx, formatter)` **after** `self.format_options(ctx, formatter)` and **before** `self.format_epilog(ctx, formatter)`.
+   - Keep `Command.to_info_dict()` unchanged so existing introspection contracts remain intact.
+</pre>
+          </div>
+          <div>
+            <h4>Verified Unified Diff (<code>solution/reference.patch</code>)</h4>
+            <div class="diff-box"><div class="diff-line diff-hdr">diff --git a/src/click/core.py b/src/click/core.py</div>
+<div class="diff-line diff-hdr">index e4b6b57..68bfa27 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/core.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/core.py</div>
+<div class="diff-line diff-hunk">@@ -1032,6 +1032,7 @@ class Command:</div>
+<div class="diff-line diff-ctx">     no_args_is_help: bool</div>
+<div class="diff-line diff-ctx">     hidden: bool</div>
+<div class="diff-line diff-ctx">     deprecated: bool | str</div>
+<div class="diff-line diff-add">+    examples: list[tuple[str, str]]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def __init__(</div>
+<div class="diff-line diff-ctx">         self,</div>
+<div class="diff-line diff-hunk">@@ -1047,6 +1048,7 @@ class Command:</div>
+<div class="diff-line diff-ctx">         no_args_is_help: bool = False,</div>
+<div class="diff-line diff-ctx">         hidden: bool = False,</div>
+<div class="diff-line diff-ctx">         deprecated: bool | str = False,</div>
+<div class="diff-line diff-add">+        examples: cabc.Sequence[tuple[str, str]] | None = None,</div>
+<div class="diff-line diff-ctx">     ) -&gt; None:</div>
+<div class="diff-line diff-ctx">         #: the name the command thinks it has.  Upon registering a command</div>
+<div class="diff-line diff-ctx">         #: on a :class:`Group` the group will default the command name</div>
+<div class="diff-line diff-hunk">@@ -1076,6 +1078,7 @@ class Command:</div>
+<div class="diff-line diff-ctx">         self.no_args_is_help = no_args_is_help</div>
+<div class="diff-line diff-ctx">         self.hidden = hidden</div>
+<div class="diff-line diff-ctx">         self.deprecated = deprecated</div>
+<div class="diff-line diff-add">+        self.examples = list(examples) if examples else []</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def to_info_dict(self, ctx: Context) -&gt; dict[str, t.Any]:</div>
+<div class="diff-line diff-ctx">         return {</div>
+<div class="diff-line diff-hunk">@@ -1273,6 +1276,7 @@ class Command:</div>
+<div class="diff-line diff-ctx">         self.format_help_text(ctx, formatter)</div>
+<div class="diff-line diff-ctx">         self.format_arguments(ctx, formatter)</div>
+<div class="diff-line diff-ctx">         self.format_options(ctx, formatter)</div>
+<div class="diff-line diff-add">+        self.format_examples(ctx, formatter)</div>
+<div class="diff-line diff-ctx">         self.format_epilog(ctx, formatter)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def format_help_text(self, ctx: Context, formatter: HelpFormatter) -&gt; None:</div>
+<div class="diff-line diff-hunk">@@ -1318,6 +1322,11 @@ class Command:</div>
+<div class="diff-line diff-ctx">             with formatter.section(_(&quot;Positional arguments&quot;)):</div>
+<div class="diff-line diff-ctx">                 formatter.write_dl([arg.get_help_record(ctx) for arg in args])</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+    def format_examples(self, ctx: Context, formatter: HelpFormatter) -&gt; None:</div>
+<div class="diff-line diff-add">+        &quot;&quot;&quot;Writes structured usage examples into the formatter if provided.&quot;&quot;&quot;</div>
+<div class="diff-line diff-add">+        if self.examples:</div>
+<div class="diff-line diff-add">+            formatter.write_examples(self.examples)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -&gt; None:</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Writes the epilog into the formatter if it exists.&quot;&quot;&quot;</div>
+<div class="diff-line diff-ctx">         if self.epilog:</div>
+<div class="diff-line diff-hdr">diff --git a/src/click/formatting.py b/src/click/formatting.py</div>
+<div class="diff-line diff-hdr">index c4aa2de..e52b1c9 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/formatting.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/formatting.py</div>
+<div class="diff-line diff-hunk">@@ -270,6 +270,27 @@ class HelpFormatter:</div>
+<div class="diff-line diff-ctx">             else:</div>
+<div class="diff-line diff-ctx">                 self.write(&quot;\n&quot;)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+    def write_examples(</div>
+<div class="diff-line diff-add">+        self,</div>
+<div class="diff-line diff-add">+        examples: cabc.Sequence[tuple[str, str]],</div>
+<div class="diff-line diff-add">+        title: str = &quot;Examples&quot;,</div>
+<div class="diff-line diff-add">+    ) -&gt; None:</div>
+<div class="diff-line diff-add">+        &quot;&quot;&quot;Writes a formatted Examples section into the buffer.</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        :param examples: sequence of ``(command, description)`` pairs.</div>
+<div class="diff-line diff-add">+        :param title: heading title for the section.</div>
+<div class="diff-line diff-add">+        &quot;&quot;&quot;</div>
+<div class="diff-line diff-add">+        if not examples:</div>
+<div class="diff-line diff-add">+            return</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        rows: list[tuple[str, str]] = []</div>
+<div class="diff-line diff-add">+        for cmd_text, desc in examples:</div>
+<div class="diff-line diff-add">+            prefix_cmd = cmd_text if cmd_text.startswith(&quot;$ &quot;) else f&quot;$ {cmd_text}&quot;</div>
+<div class="diff-line diff-add">+            rows.append((prefix_cmd, desc))</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        with self.section(_(title)):</div>
+<div class="diff-line diff-add">+            self.write_dl(rows)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">     @contextmanager</div>
+<div class="diff-line diff-ctx">     def section(self, name: str) -&gt; cabc.Generator[None]:</div>
+<div class="diff-line diff-ctx">         &quot;&quot;&quot;Helpful context manager that writes a paragraph, a heading,</div></div>
+          </div>
+        </div>
+        <div class="cols-2" style="margin-top:14px;">
+          <div>
+            <h4>Feature Tests (<code>fail_to_pass.json</code>: 3)</h4>
+            <ul class="node-list"><li><code>tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty</code></li><li><code>tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog</code></li><li><code>tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list</code></li></ul>
+          </div>
+          <div>
+            <h4>Regression Guard (<code>pass_to_pass.json</code>: 179)</h4>
+            <ul class="node-list"><li><code>tests/test_formatting.py::test_basic_functionality</code></li><li><code>tests/test_formatting.py::test_wrapping_long_options_strings</code></li><li><code>tests/test_formatting.py::test_wrapping_long_command_name</code></li><li><code>tests/test_formatting.py::test_formatting_empty_help_lines</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_metavar_missing_arg</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_metavar_bad_arg</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_nested</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_no_help</code></li><li><code>tests/test_formatting.py::test_formatting_usage_custom_help</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names0-extra_options0-Try &#x27;cli foo --help&#x27; for help.]</code></li><li><code>tests/test_formatting.py::test_formatting_usage_error_help_hint[help_names1-extra_options1-Try &#x27;cli foo --help&#x27; for help.]</code></li><li class='muted'>... and 167 more regression checks</li></ul>
+          </div>
+        </div>
+        <h4 style="margin-top:16px;">AST Mutation Kill Matrix (2/2 (100%))</h4>
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>M01</code></td><td><code>src/click/core.py:1327</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.examples` -&gt; `not (self.examples)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M02</code></td><td><code>src/click/formatting.py:283</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not examples` -&gt; `not (not examples)`</td><td><span class='pill ok'>KILLED</span></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    
+
+    <details class="task-card">
+      <summary>
+        <span class="task-title">click-ip-network-param-type</span>
+        <span class="tag">type_conversion_and_validation</span>
+        <span class="tag tag-soft">domain_param_type_normalization</span>
+        <span class="tag tag-soft">blueprint:ast-blueprint-catalog-v1</span>
+        <span class="badges">
+          <span class="pill ok">Lint: PASS</span>
+          <span class="pill ok">nop: 0.0 / 0.0</span>
+          <span class="pill ok">oracle: 1.0 / 1.0</span>
+          <span class="pill ok">Mutants: 8/8 (100%)</span>
+        </span>
+      </summary>
+      <div class="task-body">
+        <div class="cols-2">
+          <div>
+            <h4>Specification (<code>instruction.md</code>)</h4>
+            <pre class="code-box"># Feature: `IPNetwork` Parameter Type (`click.IPNetwork`)
+
+## Goal
+Introduce a built-in `IPNetwork` `ParamType` in `click.types` (and re-export it at top-level `click.IPNetwork`) for parsing and validating IPv4/IPv6 CIDR networks using Python&#x27;s standard `ipaddress` library.
+
+## Requirements
+1. **Class Definition &amp; Exports (`click.types.IPNetwork`, `click.IPNetwork`)**:
+   - Create `class IPNetwork(ParamType[ipaddress.IPv4Network | ipaddress.IPv6Network])` in `src/click/types.py`.
+   - Re-export `IPNetwork` from `src/click/__init__.py`.
+   - **Important import constraint:** Keep `click` lightweight at import time—import `ipaddress` lazily (inside `convert()` and/or under `if t.TYPE_CHECKING:`), **not** as a top-level runtime import in `click/types.py`.
+2. **Initialization &amp; Configuration**:
+   - Signature: `def __init__(self, version: t.Literal[4, 6] | None = None, strict: bool = False) -&gt; None`
+   - Validate `version`: if `version not in (None, 4, 6)`, raise `ValueError`.
+   - Store `self.version = version` and `self.strict = strict`.
+   - Class attribute `name = &quot;cidr&quot;`.
+3. **Metavar, `to_info_dict`, and `__repr__`**:
+   - `get_metavar(self, param: Parameter, ctx: Context) -&gt; str`:
+     - Return `&quot;IPv4_CIDR&quot;` when `self.version == 4`, `&quot;IPv6_CIDR&quot;` when `self.version == 6`, and `&quot;CIDR&quot;` when `self.version is None`.
+   - `to_info_dict(self) -&gt; dict[str, t.Any]`:
+     - Return `{&quot;version&quot;: self.version, &quot;strict&quot;: self.strict, **super().to_info_dict()}`.
+   - `__repr__(self) -&gt; str`:
+     - Return `&quot;IPNetwork()&quot;` when default, or include configured non-default args cleanly (e.g., `f&quot;IPNetwork(version={self.version!r}, strict={self.strict!r})&quot;`).
+4. **Conversion &amp; Validation (`convert`)**:
+   - Accept either an already-instantiated `ipaddress.IPv4Network` / `ipaddress.IPv6Network` or a `str` (strip surrounding whitespace before parsing).
+   - When `self.version == 4`, parse with `ipaddress.IPv4Network(value, strict=self.strict)` (and reject `IPv6Network` instances via `self.fail(...)`).
+   - When `self.version == 6`, parse with `ipaddress.IPv6Network(value, strict=self.strict)` (and reject `IPv4Network` instances via `self.fail(...)`).
+   - When `self.version is None`, parse with `ipaddress.ip_network(value, strict=self.strict)`.
+   - On `ValueError` or `TypeError` (or version mismatch), call `self.fail(...)` with a clear error message mentioning the invalid value.
+</pre>
+          </div>
+          <div>
+            <h4>Verified Unified Diff (<code>solution/reference.patch</code>)</h4>
+            <div class="diff-box"><div class="diff-line diff-hdr">diff --git a/src/click/__init__.py b/src/click/__init__.py</div>
+<div class="diff-line diff-hdr">index a34ab02..daed11f 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/__init__.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/__init__.py</div>
+<div class="diff-line diff-hunk">@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT</div>
+<div class="diff-line diff-ctx"> from .types import FloatRange as FloatRange</div>
+<div class="diff-line diff-ctx"> from .types import INT as INT</div>
+<div class="diff-line diff-ctx"> from .types import IntRange as IntRange</div>
+<div class="diff-line diff-add">+from .types import IPNetwork as IPNetwork</div>
+<div class="diff-line diff-ctx"> from .types import ParamType as ParamType</div>
+<div class="diff-line diff-ctx"> from .types import Path as Path</div>
+<div class="diff-line diff-ctx"> from .types import STRING as STRING</div>
+<div class="diff-line diff-hdr">diff --git a/src/click/types.py b/src/click/types.py</div>
+<div class="diff-line diff-hdr">index b6e98a9..a87ddb4 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/types.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/types.py</div>
+<div class="diff-line diff-hunk">@@ -20,6 +20,8 @@ from .utils import _safecall</div>
+<div class="diff-line diff-ctx"> from .utils import format_filename</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx"> if t.TYPE_CHECKING:</div>
+<div class="diff-line diff-add">+    import ipaddress</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">     import typing_extensions as te</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     from .core import Context</div>
+<div class="diff-line diff-hunk">@@ -885,6 +887,98 @@ class BoolParamType(ParamType[bool]):</div>
+<div class="diff-line diff-ctx">         return &quot;BOOL&quot;</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+class IPNetworkInfoDict(ParamTypeInfoDict):</div>
+<div class="diff-line diff-add">+    version: t.Literal[4, 6] | None</div>
+<div class="diff-line diff-add">+    strict: bool</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+class IPNetwork(ParamType[&quot;ipaddress.IPv4Network | ipaddress.IPv6Network&quot;]):</div>
+<div class="diff-line diff-add">+    &quot;&quot;&quot;The IPNetwork type converts CIDR strings into ``ipaddress`` network objects.</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    :param version: Restrict accepted networks to IPv4 (``4``) or IPv6 (``6``).</div>
+<div class="diff-line diff-add">+        Defaults to ``None``, accepting either version.</div>
+<div class="diff-line diff-add">+    :param strict: If ``True``, host bits must not be set in the CIDR input.</div>
+<div class="diff-line diff-add">+    &quot;&quot;&quot;</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    name = &quot;cidr&quot;</div>
+<div class="diff-line diff-add">+    version: t.Literal[4, 6] | None</div>
+<div class="diff-line diff-add">+    strict: bool</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def __init__(</div>
+<div class="diff-line diff-add">+        self, version: t.Literal[4, 6] | None = None, strict: bool = False</div>
+<div class="diff-line diff-add">+    ) -&gt; None:</div>
+<div class="diff-line diff-add">+        if version not in (None, 4, 6):</div>
+<div class="diff-line diff-add">+            raise ValueError(f&quot;Invalid IP version {version!r}; expected None, 4, or 6.&quot;)</div>
+<div class="diff-line diff-add">+        self.version = version</div>
+<div class="diff-line diff-add">+        self.strict = strict</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def to_info_dict(self) -&gt; IPNetworkInfoDict:</div>
+<div class="diff-line diff-add">+        return {</div>
+<div class="diff-line diff-add">+            &quot;version&quot;: self.version,</div>
+<div class="diff-line diff-add">+            &quot;strict&quot;: self.strict,</div>
+<div class="diff-line diff-add">+            **super().to_info_dict(),</div>
+<div class="diff-line diff-add">+        }</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def get_metavar(self, param: Parameter, ctx: Context) -&gt; str:</div>
+<div class="diff-line diff-add">+        if self.version == 4:</div>
+<div class="diff-line diff-add">+            return &quot;IPv4_CIDR&quot;</div>
+<div class="diff-line diff-add">+        if self.version == 6:</div>
+<div class="diff-line diff-add">+            return &quot;IPv6_CIDR&quot;</div>
+<div class="diff-line diff-add">+        return &quot;CIDR&quot;</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def convert(</div>
+<div class="diff-line diff-add">+        self,</div>
+<div class="diff-line diff-add">+        value: t.Any,</div>
+<div class="diff-line diff-add">+        param: Parameter | None,</div>
+<div class="diff-line diff-add">+        ctx: Context | None,</div>
+<div class="diff-line diff-add">+    ) -&gt; ipaddress.IPv4Network | ipaddress.IPv6Network:</div>
+<div class="diff-line diff-add">+        import ipaddress</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        if isinstance(value, ipaddress.IPv4Network):</div>
+<div class="diff-line diff-add">+            if self.version == 6:</div>
+<div class="diff-line diff-add">+                self.fail(</div>
+<div class="diff-line diff-add">+                    _(&quot;{value!r} is not a valid IPv6 network.&quot;).format(value=str(value)),</div>
+<div class="diff-line diff-add">+                    param,</div>
+<div class="diff-line diff-add">+                    ctx,</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+            return value</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        if isinstance(value, ipaddress.IPv6Network):</div>
+<div class="diff-line diff-add">+            if self.version == 4:</div>
+<div class="diff-line diff-add">+                self.fail(</div>
+<div class="diff-line diff-add">+                    _(&quot;{value!r} is not a valid IPv4 network.&quot;).format(value=str(value)),</div>
+<div class="diff-line diff-add">+                    param,</div>
+<div class="diff-line diff-add">+                    ctx,</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+            return value</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        if not isinstance(value, str):</div>
+<div class="diff-line diff-add">+            self.fail(</div>
+<div class="diff-line diff-add">+                _(&quot;{value!r} is not a valid CIDR network.&quot;).format(value=value),</div>
+<div class="diff-line diff-add">+                param,</div>
+<div class="diff-line diff-add">+                ctx,</div>
+<div class="diff-line diff-add">+            )</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+        cleaned = value.strip()</div>
+<div class="diff-line diff-add">+        try:</div>
+<div class="diff-line diff-add">+            if self.version == 4:</div>
+<div class="diff-line diff-add">+                return ipaddress.IPv4Network(cleaned, strict=self.strict)</div>
+<div class="diff-line diff-add">+            if self.version == 6:</div>
+<div class="diff-line diff-add">+                return ipaddress.IPv6Network(cleaned, strict=self.strict)</div>
+<div class="diff-line diff-add">+            return ipaddress.ip_network(cleaned, strict=self.strict)</div>
+<div class="diff-line diff-add">+        except ValueError as exc:</div>
+<div class="diff-line diff-add">+            self.fail(</div>
+<div class="diff-line diff-add">+                _(&quot;{value!r} is not a valid CIDR network: {reason}&quot;).format(</div>
+<div class="diff-line diff-add">+                    value=value, reason=exc</div>
+<div class="diff-line diff-add">+                ),</div>
+<div class="diff-line diff-add">+                param,</div>
+<div class="diff-line diff-add">+                ctx,</div>
+<div class="diff-line diff-add">+            )</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def __repr__(self) -&gt; str:</div>
+<div class="diff-line diff-add">+        return f&quot;IPNetwork(version={self.version!r}, strict={self.strict!r})&quot;</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx"> class UUIDParameterType(ParamType[uuid.UUID]):</div>
+<div class="diff-line diff-ctx">     name = &quot;uuid&quot;</div>
+<div class="diff-line diff-ctx"> </div></div>
+          </div>
+        </div>
+        <div class="cols-2" style="margin-top:14px;">
+          <div>
+            <h4>Feature Tests (<code>fail_to_pass.json</code>: 3)</h4>
+            <ul class="node-list"><li><code>tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing</code></li><li><code>tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement</code></li><li><code>tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance</code></li></ul>
+          </div>
+          <div>
+            <h4>Regression Guard (<code>pass_to_pass.json</code>: 71)</h4>
+            <ul class="node-list"><li><code>tests/test_types/test_ParamType.py::test_param_type_input_parameter_defaults_at_runtime</code></li><li><code>tests/test_types/test_ParamType.py::test_param_type_subclass_omitting_input_parameter</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default0]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default1]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default2]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default3]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default4]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default5]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default6]</code></li><li><code>tests/test_types/test_convert_type.py::test_convert_type_from_container_default[default7]</code></li><li><code>tests/test_types/test_convert_type.py::test_explicit_container_type_splits_string[set-a,b,c-expected0]</code></li><li><code>tests/test_types/test_convert_type.py::test_explicit_container_type_splits_string[frozenset-abc-expected1]</code></li><li class='muted'>... and 59 more regression checks</li></ul>
+          </div>
+        </div>
+        <h4 style="margin-top:16px;">AST Mutation Kill Matrix (8/8 (100%))</h4>
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>M01</code></td><td><code>src/click/types.py:910</code></td><td><code>negate_branch</code></td><td>Negate if condition: `version not in (None, 4, 6)` -&gt; `not (version not in (None, 4, 6))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M02</code></td><td><code>src/click/types.py:923</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.version == 4` -&gt; `not (self.version == 4)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M03</code></td><td><code>src/click/types.py:925</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.version == 6` -&gt; `not (self.version == 6)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M04</code></td><td><code>src/click/types.py:937</code></td><td><code>negate_branch</code></td><td>Negate if condition: `isinstance(value, ipaddress.IPv4Network)` -&gt; `not (isinstance(value, ipaddress.IPv4Network))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M05</code></td><td><code>src/click/types.py:946</code></td><td><code>negate_branch</code></td><td>Negate if condition: `isinstance(value, ipaddress.IPv6Network)` -&gt; `not (isinstance(value, ipaddress.IPv6Network))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M06</code></td><td><code>src/click/types.py:955</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not isinstance(value, str)` -&gt; `not (not isinstance(value, str))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M07</code></td><td><code>src/click/types.py:908</code></td><td><code>flip_bool</code></td><td>Flip boolean constant `False` -&gt; `True`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M08</code></td><td><code>src/click/types.py:910</code></td><td><code>flip_comparison</code></td><td>Swap comparison: `version not in (None, 4, 6)` -&gt; `version in (None, 4, 6)`</td><td><span class='pill ok'>KILLED</span></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    
+
+    <details class="task-card">
+      <summary>
+        <span class="task-title">click-option-conflicts-with</span>
+        <span class="tag">parameter_parsing_and_constraints</span>
+        <span class="tag tag-soft">cross_parameter_validation</span>
+        <span class="tag tag-soft">blueprint:ast-blueprint-catalog-v1</span>
+        <span class="badges">
+          <span class="pill ok">Lint: PASS</span>
+          <span class="pill ok">nop: 0.0 / 0.0</span>
+          <span class="pill ok">oracle: 1.0 / 1.0</span>
+          <span class="pill ok">Mutants: 8/8 (100%)</span>
+        </span>
+      </summary>
+      <div class="task-body">
+        <div class="cols-2">
+          <div>
+            <h4>Specification (<code>instruction.md</code>)</h4>
+            <pre class="code-box"># Feature: Declarative Mutual Exclusion (`conflicts_with`) on Parameters
+
+## Goal
+Add declarative mutual-exclusion validation to Click `Parameter` and `Option` declarations via a `conflicts_with` parameter, and surface declared conflicts in option help metadata.
+
+## Requirements
+1. **`Parameter` / `Option` Initialization (`click.core.Parameter`)**:
+   - Accept an optional keyword parameter `conflicts_with: cabc.Sequence[str] | None = None` on `Parameter.__init__` (which `Option` and `Argument` inherit and accept via `@click.option(..., conflicts_with=...)`).
+   - Store `self.conflicts_with: tuple[str, ...]` (empty tuple `()` when `None` or empty). Strip leading dashes if a user passes an option flag or accept parameter attribute names cleanly: specifically, normalize names by converting `name.lstrip(&quot;-&quot;).replace(&quot;-&quot;, &quot;_&quot;)` if passed with leading dashes, or storing normalized parameter names in declaration order without duplicates.
+   - If a parameter declares a conflict with its own `self.name` (when `self.name` is non-empty), raise `ValueError` in `Parameter.__init__`.
+2. **Runtime Conflict Enforcement (`Command.parse_args`)**:
+   - After parsing parameters in `Command.parse_args(ctx, args)` (and before converting `UNSET` to `None`), check whether any two conflicting parameters were both explicitly provided by the user.
+   - A parameter is considered explicitly provided when `ctx.get_parameter_source(param.name)` is not `None` and `&lt; ParameterSource.DEFAULT_MAP` (i.e., `PROMPT`, `COMMANDLINE`, or `ENVIRONMENT`). Parameters resolved only from `DEFAULT` or `DEFAULT_MAP` must **not** trigger a conflict.
+   - Support bidirectional enforcement: if `A` declares `conflicts_with=[&quot;b&quot;]` (even if `B` does not list `A`), providing both `A` and `B` explicitly must raise `click.UsageError` (with `ctx=ctx`) whose message mentions both parameters&#x27; error hints (`get_error_hint(ctx)`).
+   - If a conflict name references a parameter that does not exist on the command, ignore it safely without crashing.
+   - When `ctx.resilient_parsing` is `True` (e.g., during shell completion), do not raise `UsageError` for conflicts.
+3. **Help Formatting (`Option.get_help_extra` &amp; `Option.get_help_record`)**:
+   - In `Option.get_help_extra(ctx)`, when `self.conflicts_with` is non-empty, include `&quot;conflicts_with&quot;: &quot;, &quot;.join(self.conflicts_with)`.
+   - In `Option.get_help_record(ctx)`, append `conflicts with: &lt;names&gt;` into the bracketed `[...]` metadata section alongside existing items (`env var`, `default`, `range`, `required`).
+   - Do **not** alter existing `Parameter.to_info_dict()` / `Option.to_info_dict()` keys when no changes are requested, preserving backward compatibility.
+</pre>
+          </div>
+          <div>
+            <h4>Verified Unified Diff (<code>solution/reference.patch</code>)</h4>
+            <div class="diff-box"><div class="diff-line diff-hdr">diff --git a/src/click/core.py b/src/click/core.py</div>
+<div class="diff-line diff-hdr">index e4b6b57..a227623 100644</div>
+<div class="diff-line diff-hdr">--- a/src/click/core.py</div>
+<div class="diff-line diff-hdr">+++ b/src/click/core.py</div>
+<div class="diff-line diff-hunk">@@ -171,6 +171,49 @@ def iter_params_for_processing(</div>
+<div class="diff-line diff-ctx">     return sorted(declaration_order, key=sort_key)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+def _normalize_conflicts_with(</div>
+<div class="diff-line diff-add">+    conflicts_with: cabc.Sequence[str] | None,</div>
+<div class="diff-line diff-add">+) -&gt; tuple[str, ...]:</div>
+<div class="diff-line diff-add">+    if not conflicts_with:</div>
+<div class="diff-line diff-add">+        return ()</div>
+<div class="diff-line diff-add">+    seen: list[str] = []</div>
+<div class="diff-line diff-add">+    for item in conflicts_with:</div>
+<div class="diff-line diff-add">+        norm = item.lstrip(&quot;-&quot;).replace(&quot;-&quot;, &quot;_&quot;).strip()</div>
+<div class="diff-line diff-add">+        if norm and norm not in seen:</div>
+<div class="diff-line diff-add">+            seen.append(norm)</div>
+<div class="diff-line diff-add">+    return tuple(seen)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+def _validate_parameter_conflicts(</div>
+<div class="diff-line diff-add">+    ctx: Context, params: cabc.Sequence[Parameter]</div>
+<div class="diff-line diff-add">+) -&gt; None:</div>
+<div class="diff-line diff-add">+    by_name = {param.name: param for param in params if param.name}</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    def _is_explicit(name: str) -&gt; bool:</div>
+<div class="diff-line diff-add">+        source = ctx.get_parameter_source(name)</div>
+<div class="diff-line diff-add">+        return source is not None and source &lt; ParameterSource.DEFAULT_MAP</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+    for param in params:</div>
+<div class="diff-line diff-add">+        if not param.name or not param.conflicts_with:</div>
+<div class="diff-line diff-add">+            continue</div>
+<div class="diff-line diff-add">+        if not _is_explicit(param.name):</div>
+<div class="diff-line diff-add">+            continue</div>
+<div class="diff-line diff-add">+        for other_name in param.conflicts_with:</div>
+<div class="diff-line diff-add">+            other = by_name.get(other_name)</div>
+<div class="diff-line diff-add">+            if other is None:</div>
+<div class="diff-line diff-add">+                continue</div>
+<div class="diff-line diff-add">+            if _is_explicit(other.name):</div>
+<div class="diff-line diff-add">+                raise UsageError(</div>
+<div class="diff-line diff-add">+                    _(</div>
+<div class="diff-line diff-add">+                        &quot;Illegal usage: {first} cannot be used together with {second}.&quot;</div>
+<div class="diff-line diff-add">+                    ).format(</div>
+<div class="diff-line diff-add">+                        first=param.get_error_hint(ctx),</div>
+<div class="diff-line diff-add">+                        second=other.get_error_hint(ctx),</div>
+<div class="diff-line diff-add">+                    ),</div>
+<div class="diff-line diff-add">+                    ctx=ctx,</div>
+<div class="diff-line diff-add">+                )</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx"> class ParameterSource(enum.IntEnum):</div>
+<div class="diff-line diff-ctx">     &quot;&quot;&quot;This is an :class:`~enum.IntEnum` that indicates the source of a</div>
+<div class="diff-line diff-ctx">     parameter&#x27;s value.</div>
+<div class="diff-line diff-hunk">@@ -1371,9 +1414,13 @@ class Command:</div>
+<div class="diff-line diff-ctx">         parser = self.make_parser(ctx)</div>
+<div class="diff-line diff-ctx">         opts, args, param_order = parser.parse_args(args=args)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-del">-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):</div>
+<div class="diff-line diff-add">+        params = self.get_params(ctx)</div>
+<div class="diff-line diff-add">+        for param in iter_params_for_processing(param_order, params):</div>
+<div class="diff-line diff-ctx">             _, args = param.handle_parse_result(ctx, opts, args)</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+        if not ctx.resilient_parsing:</div>
+<div class="diff-line diff-add">+            _validate_parameter_conflicts(ctx, params)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">         # We now have all parameters&#x27; values into `ctx.params`, but the data may contain</div>
+<div class="diff-line diff-ctx">         # the `UNSET` sentinel.</div>
+<div class="diff-line diff-ctx">         # Convert `UNSET` to `None` to ensure that the user doesn&#x27;t see `UNSET`.</div>
+<div class="diff-line diff-hunk">@@ -2324,6 +2371,7 @@ class Parameter(ABC):</div>
+<div class="diff-line diff-ctx">     )</div>
+<div class="diff-line diff-ctx">     deprecated: bool | str</div>
+<div class="diff-line diff-ctx">     help: str | None</div>
+<div class="diff-line diff-add">+    conflicts_with: tuple[str, ...]</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def __init__(</div>
+<div class="diff-line diff-ctx">         self,</div>
+<div class="diff-line diff-hunk">@@ -2352,6 +2400,7 @@ class Parameter(ABC):</div>
+<div class="diff-line diff-ctx">         | None = None,</div>
+<div class="diff-line diff-ctx">         deprecated: bool | str = False,</div>
+<div class="diff-line diff-ctx">         help: str | None = None,</div>
+<div class="diff-line diff-add">+        conflicts_with: cabc.Sequence[str] | None = None,</div>
+<div class="diff-line diff-ctx">     ) -&gt; None:</div>
+<div class="diff-line diff-ctx">         self.name, self.opts, self.secondary_opts = self._parse_decls(</div>
+<div class="diff-line diff-ctx">             param_decls or (), expose_value</div>
+<div class="diff-line diff-hunk">@@ -2382,6 +2431,11 @@ class Parameter(ABC):</div>
+<div class="diff-line diff-ctx">         self.envvar = envvar</div>
+<div class="diff-line diff-ctx">         self._custom_shell_complete = shell_complete</div>
+<div class="diff-line diff-ctx">         self.deprecated = deprecated</div>
+<div class="diff-line diff-add">+        self.conflicts_with = _normalize_conflicts_with(conflicts_with)</div>
+<div class="diff-line diff-add">+        if self.name and self.name in self.conflicts_with:</div>
+<div class="diff-line diff-add">+            raise ValueError(</div>
+<div class="diff-line diff-add">+                f&quot;Parameter {self.name!r} cannot conflict with itself.&quot;</div>
+<div class="diff-line diff-add">+            )</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         if help:</div>
+<div class="diff-line diff-ctx">             help = inspect.cleandoc(help)</div>
+<div class="diff-line diff-hunk">@@ -3413,6 +3467,10 @@ class Option(Parameter):</div>
+<div class="diff-line diff-ctx">             extra_items.append(extra[&quot;range&quot;])</div>
+<div class="diff-line diff-ctx">         if &quot;required&quot; in extra:</div>
+<div class="diff-line diff-ctx">             extra_items.append(_(extra[&quot;required&quot;]))</div>
+<div class="diff-line diff-add">+        if &quot;conflicts_with&quot; in extra:</div>
+<div class="diff-line diff-add">+            extra_items.append(</div>
+<div class="diff-line diff-add">+                _(&quot;conflicts with: {names}&quot;).format(names=extra[&quot;conflicts_with&quot;])</div>
+<div class="diff-line diff-add">+            )</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">         if extra_items:</div>
+<div class="diff-line diff-ctx">             extra_str = &quot;; &quot;.join(extra_items)</div>
+<div class="diff-line diff-hunk">@@ -3501,6 +3559,9 @@ class Option(Parameter):</div>
+<div class="diff-line diff-ctx">         if self.required:</div>
+<div class="diff-line diff-ctx">             extra[&quot;required&quot;] = &quot;required&quot;</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-add">+        if self.conflicts_with:</div>
+<div class="diff-line diff-add">+            extra[&quot;conflicts_with&quot;] = &quot;, &quot;.join(self.conflicts_with)</div>
+<div class="diff-line diff-add">+</div>
+<div class="diff-line diff-ctx">         return extra</div>
+<div class="diff-line diff-ctx"> </div>
+<div class="diff-line diff-ctx">     def prompt_for_value(self, ctx: Context) -&gt; t.Any:</div></div>
+          </div>
+        </div>
+        <div class="cols-2" style="margin-top:14px;">
+          <div>
+            <h4>Feature Tests (<code>fail_to_pass.json</code>: 4)</h4>
+            <ul class="node-list"><li><code>tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error</code></li><li><code>tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map</code></li><li><code>tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination</code></li><li><code>tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation</code></li></ul>
+          </div>
+          <div>
+            <h4>Regression Guard (<code>pass_to_pass.json</code>: 817)</h4>
+            <ul class="node-list"><li><code>tests/test_options.py::test_prefixes</code></li><li><code>tests/test_options.py::test_invalid_option</code></li><li><code>tests/test_options.py::test_deprecated_usage[True]</code></li><li><code>tests/test_options.py::test_deprecated_usage[USE B INSTEAD]</code></li><li><code>tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]</code></li><li><code>tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]</code></li><li><code>tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)]</code></li><li><code>tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]</code></li><li><code>tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]</code></li><li><code>tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]</code></li><li><code>tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]</code></li><li><code>tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]</code></li><li class='muted'>... and 805 more regression checks</li></ul>
+          </div>
+        </div>
+        <h4 style="margin-top:16px;">AST Mutation Kill Matrix (8/8 (100%))</h4>
+        <table>
+          <thead><tr><th>ID</th><th>Location</th><th>Operator</th><th>Description</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>M01</code></td><td><code>src/click/core.py:177</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not conflicts_with` -&gt; `not (not conflicts_with)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M02</code></td><td><code>src/click/core.py:182</code></td><td><code>negate_branch</code></td><td>Negate if condition: `norm and norm not in seen` -&gt; `not (norm and norm not in seen)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M03</code></td><td><code>src/click/core.py:197</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not param.name or not param.conflicts_with` -&gt; `not (not param.name or not param.conflicts_with)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M04</code></td><td><code>src/click/core.py:199</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not _is_explicit(param.name)` -&gt; `not (not _is_explicit(param.name))`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M05</code></td><td><code>src/click/core.py:1421</code></td><td><code>negate_branch</code></td><td>Negate if condition: `not ctx.resilient_parsing` -&gt; `not (not ctx.resilient_parsing)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M06</code></td><td><code>src/click/core.py:2435</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.name and self.name in self.conflicts_with` -&gt; `not (self.name and self.name in self.conflicts_with)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M07</code></td><td><code>src/click/core.py:3470</code></td><td><code>negate_branch</code></td><td>Negate if condition: `&#x27;conflicts_with&#x27; in extra` -&gt; `not (&#x27;conflicts_with&#x27; in extra)`</td><td><span class='pill ok'>KILLED</span></td></tr>
+<tr><td><code>M08</code></td><td><code>src/click/core.py:3562</code></td><td><code>negate_branch</code></td><td>Negate if condition: `self.conflicts_with` -&gt; `not (self.conflicts_with)`</td><td><span class='pill ok'>KILLED</span></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    
+  </section>
+</main>
+</body>
+</html>

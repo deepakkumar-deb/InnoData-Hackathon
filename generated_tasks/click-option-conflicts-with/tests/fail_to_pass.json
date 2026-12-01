@@ -1,0 +1,6 @@
+[
+  "tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error",
+  "tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map",
+  "tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination",
+  "tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation"
+]

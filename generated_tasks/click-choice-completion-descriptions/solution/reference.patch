@@ -1,0 +1,81 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8eb0c07 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -371,12 +371,25 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    descriptions: dict[_ValueT_co, str]
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co] | cabc.Mapping[_ValueT_co, str],
++        case_sensitive: bool = True,
++        descriptions: cabc.Mapping[_ValueT_co, str] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.descriptions = {}
++        if isinstance(choices, cabc.Mapping):
++            for key, desc in choices.items():
++                if desc:
++                    self.descriptions[key] = str(desc)
++        if descriptions is not None:
++            for key, desc in descriptions.items():
++                if desc:
++                    self.descriptions[key] = str(desc)
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -492,6 +505,18 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 
++    def get_description(
++        self, choice: object, ctx: Context | None = None
++    ) -> str | None:
++        """Return the optional description configured for ``choice``."""
++        if choice in self.descriptions:
++            return self.descriptions[choice]  # type: ignore[index]
++        target = self.normalize_choice(choice, ctx)
++        for key, desc in self.descriptions.items():
++            if self.normalize_choice(key, ctx) == target:
++                return desc
++        return None
++
+     def shell_complete(
+         self, ctx: Context, param: Parameter, incomplete: str
+     ) -> list[CompletionItem]:
+@@ -505,14 +530,25 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        pairs = [
++            (choice, self.normalize_choice(choice, ctx)) for choice in self.choices
++        ]
+         if self.case_sensitive:
+-            matched = (c for c in str_choices if c.startswith(incomplete))
++            matched = [
++                (orig, normed) for orig, normed in pairs if normed.startswith(incomplete)
++            ]
+         else:
+-            incomplete = incomplete.lower()
+-            matched = (c for c in str_choices if c.lower().startswith(incomplete))
++            incomplete_low = incomplete.lower()
++            matched = [
++                (orig, normed)
++                for orig, normed in pairs
++                if normed.lower().startswith(incomplete_low)
++            ]
+ 
+-        return [CompletionItem(c) for c in matched]
++        return [
++            CompletionItem(normed, help=self.get_description(orig, ctx))
++            for orig, normed in matched
++        ]
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

@@ -1,0 +1,118 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a227623 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,49 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _normalize_conflicts_with(
++    conflicts_with: cabc.Sequence[str] | None,
++) -> tuple[str, ...]:
++    if not conflicts_with:
++        return ()
++    seen: list[str] = []
++    for item in conflicts_with:
++        norm = item.lstrip("-").replace("-", "_").strip()
++        if norm and norm not in seen:
++            seen.append(norm)
++    return tuple(seen)
++
++
++def _validate_parameter_conflicts(
++    ctx: Context, params: cabc.Sequence[Parameter]
++) -> None:
++    by_name = {param.name: param for param in params if param.name}
++
++    def _is_explicit(name: str) -> bool:
++        source = ctx.get_parameter_source(name)
++        return source is not None and source < ParameterSource.DEFAULT_MAP
++
++    for param in params:
++        if not param.name or not param.conflicts_with:
++            continue
++        if not _is_explicit(param.name):
++            continue
++        for other_name in param.conflicts_with:
++            other = by_name.get(other_name)
++            if other is None:
++                continue
++            if _is_explicit(other.name):
++                raise UsageError(
++                    _(
++                        "Illegal usage: {first} cannot be used together with {second}."
++                    ).format(
++                        first=param.get_error_hint(ctx),
++                        second=other.get_error_hint(ctx),
++                    ),
++                    ctx=ctx,
++                )
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -1371,9 +1414,13 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params = self.get_params(ctx)
++        for param in iter_params_for_processing(param_order, params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            _validate_parameter_conflicts(ctx, params)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2324,6 +2371,7 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2352,6 +2400,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        conflicts_with: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2431,11 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.conflicts_with = _normalize_conflicts_with(conflicts_with)
++        if self.name and self.name in self.conflicts_with:
++            raise ValueError(
++                f"Parameter {self.name!r} cannot conflict with itself."
++            )
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -3413,6 +3467,10 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        if "conflicts_with" in extra:
++            extra_items.append(
++                _("conflicts with: {names}").format(names=extra["conflicts_with"])
++            )
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3501,6 +3559,9 @@ class Option(Parameter):
+         if self.required:
+             extra["required"] = "required"
+ 
++        if self.conflicts_with:
++            extra["conflicts_with"] = ", ".join(self.conflicts_with)
++
+         return extra
+ 
+     def prompt_for_value(self, ctx: Context) -> t.Any:

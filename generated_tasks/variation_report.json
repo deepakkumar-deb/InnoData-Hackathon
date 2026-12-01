@@ -1,0 +1,31 @@
+{
+  "task_count": 5,
+  "unique_subsystems": 5,
+  "subsystems": [
+    "decorators_and_command_composition",
+    "help_and_terminal_formatting",
+    "parameter_parsing_and_constraints",
+    "shell_completion_and_testing",
+    "type_conversion_and_validation"
+  ],
+  "unique_feature_categories": 5,
+  "feature_categories": [
+    "command_routing_and_dispatch",
+    "cross_parameter_validation",
+    "domain_param_type_normalization",
+    "help_output_formatting",
+    "shell_completion_metadata_and_filtering"
+  ],
+  "distinct_target_files": [
+    "src/click/__init__.py",
+    "src/click/core.py",
+    "src/click/formatting.py",
+    "src/click/types.py"
+  ],
+  "distinct_modified_symbols_count": 22,
+  "avg_instruction_jaccard": 0.1581,
+  "max_instruction_jaccard": 0.2129,
+  "avg_symbol_jaccard": 0.0,
+  "max_symbol_jaccard": 0.0,
+  "substantive_variation_verified": true
+}

@@ -1,0 +1,5 @@
+[
+  "tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty",
+  "tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog",
+  "tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list"
+]

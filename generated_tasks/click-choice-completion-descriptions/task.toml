@@ -1,0 +1,32 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "innodata/click__click-choice-completion-descriptions"
+version = "0.1.0"
+description = "Per-Choice Shell Completion Descriptions (`Choice.descriptions`)"
+authors = [{ name = "Deepak Kumar", email = "deepakk51688@gmail.com" }, { name = "Shivansh Gautam" }]
+keywords = ["click", "shell_completion_and_testing", "shell_completion_metadata_and_filtering", "medium"]
+
+[metadata]
+repo = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+tag = "8.5.1"
+difficulty = "medium"
+category = "feature-development"
+subsystem = "shell_completion_and_testing"
+feature_category = "shell_completion_metadata_and_filtering"
+license = "BSD-3-Clause"
+generator_mode = "blueprint"
+generator_model = "ast-blueprint-catalog-v1"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+network_mode = "public"

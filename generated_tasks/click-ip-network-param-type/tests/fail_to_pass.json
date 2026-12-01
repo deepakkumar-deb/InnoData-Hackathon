@@ -1,0 +1,5 @@
+[
+  "tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing",
+  "tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement",
+  "tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance"
+]

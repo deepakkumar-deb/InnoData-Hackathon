@@ -1,0 +1,5 @@
+[
+  "tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions",
+  "tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive",
+  "tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict"
+]

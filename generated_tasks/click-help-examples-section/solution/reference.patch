@@ -1,0 +1,80 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..68bfa27 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1032,6 +1032,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    examples: list[tuple[str, str]]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1048,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        examples: cabc.Sequence[tuple[str, str]] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1078,7 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.examples = list(examples) if examples else []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1273,6 +1276,7 @@ class Command:
+         self.format_help_text(ctx, formatter)
+         self.format_arguments(ctx, formatter)
+         self.format_options(ctx, formatter)
++        self.format_examples(ctx, formatter)
+         self.format_epilog(ctx, formatter)
+ 
+     def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1318,6 +1322,11 @@ class Command:
+             with formatter.section(_("Positional arguments")):
+                 formatter.write_dl([arg.get_help_record(ctx) for arg in args])
+ 
++    def format_examples(self, ctx: Context, formatter: HelpFormatter) -> None:
++        """Writes structured usage examples into the formatter if provided."""
++        if self.examples:
++            formatter.write_examples(self.examples)
++
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..e52b1c9 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,27 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_examples(
++        self,
++        examples: cabc.Sequence[tuple[str, str]],
++        title: str = "Examples",
++    ) -> None:
++        """Writes a formatted Examples section into the buffer.
++
++        :param examples: sequence of ``(command, description)`` pairs.
++        :param title: heading title for the section.
++        """
++        if not examples:
++            return
++
++        rows: list[tuple[str, str]] = []
++        for cmd_text, desc in examples:
++            prefix_cmd = cmd_text if cmd_text.startswith("$ ") else f"$ {cmd_text}"
++            rows.append((prefix_cmd, desc))
++
++        with self.section(_(title)):
++            self.write_dl(rows)
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,

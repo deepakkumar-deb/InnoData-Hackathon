@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Innodata AI Hackathon — Coding Task Factory Submission Deck</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+  }
+
+  /* Innodata | H2S Bottom Gradient Bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: linear-gradient(90deg, #0077c8 0%, #3b7db3 45%, #c77b30 78%, #e87722 100%);
+  }
+
+  /* Standard Slide Header (Slides 2-10) */
+  .topbar {
+    height: 64px;
+    background: #070b12;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 46px;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #0095ff 0%, #0057a3 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .brand-sep {
+    width: 1.5px;
+    height: 24px;
+    background: rgba(255,255,255,0.45);
+  }
+  .brand-h2s {
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 21px;
+  }
+  .topbar-right {
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .body {
+    flex: 1;
+    padding: 34px 52px 34px 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  h2.slide-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0b1324;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 10px;
+  }
+
+  /* Cover Slide (Slide 1) */
+  .cover-hero {
+    height: 55%;
+    background: radial-gradient(circle at 18% 45%, #0e3866 0%, #071529 52%, #050a14 100%);
+    color: #ffffff;
+    padding: 44px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .cover-hero-left {
+    max-width: 65%;
+    z-index: 2;
+  }
+  .cover-badges {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .cover-title {
+    font-size: 56px;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+  .cover-sub {
+    font-size: 25px;
+    line-height: 1.35;
+    color: #e2e8f0;
+  }
+  .accent-orange {
+    color: #f59e0b;
+    font-weight: 700;
+  }
+  .cover-meta {
+    flex: 1;
+    padding: 36px 64px 44px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    background: #ffffff;
+  }
+  .meta-row {
+    display: flex;
+    align-items: baseline;
+    font-size: 24px;
+    line-height: 1.35;
+  }
+  .meta-label {
+    font-weight: 700;
+    color: #0b1324;
+    min-width: 285px;
+  }
+  .meta-val {
+    color: #1f2937;
+    font-weight: 500;
+  }
+
+  /* Cards & Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    flex: 1;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .card-blue {
+    border-top: 4px solid #0077c8;
+  }
+  .card-orange {
+    border-top: 4px solid #e87722;
+  }
+  .card h3 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .card p, .card li {
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: #334155;
+  }
+  ul.clean {
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  ul.clean li {
+    font-size: 19px;
+    line-height: 1.48;
+    color: #1e293b;
+  }
+  .lead-box {
+    background: linear-gradient(90deg, #eff6ff 0%, #fff7ed 100%);
+    border-left: 5px solid #0077c8;
+    border-radius: 8px;
+    padding: 22px 26px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #0f172a;
+    font-weight: 500;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .kpi {
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-bottom: 4px solid #0077c8;
+  }
+  .kpi.orange {
+    border-bottom-color: #e87722;
+  }
+  .kpi-num {
+    font-size: 31px;
+    font-weight: 800;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .kpi.orange .kpi-num {
+    color: #fb923c;
+  }
+  .kpi-lbl {
+    font-size: 14.5px;
+    color: #cbd5e1;
+  }
+
+  /* Terminal & Code Mockups */
+  .terminal {
+    background: #0b1220;
+    color: #e2e8f0;
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 13.5px;
+    line-height: 1.45;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1px solid #1e293b;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .t-green { color: #4ade80; font-weight: 700; }
+  .t-cyan { color: #38bdf8; font-weight: 700; }
+  .t-amber { color: #fbbf24; }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+  }
+  table.data th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+  }
+  table.data td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+  }
+  table.data tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .pill-ok {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+
+  /* Closing Slide (Slide 11) */
+  .closing {
+    flex: 1;
+    background: radial-gradient(circle at 22% 45%, #0d3a68 0%, #071529 55%, #050a14 100%);
+    color: #ffffff;
+    padding: 64px 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .thank-pill {
+    display: inline-block;
+    margin-top: 34px;
+    border: 2.5px solid #ffffff;
+    border-radius: 999px;
+    padding: 14px 44px;
+    font-size: 40px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide">
+  <div class="cover-hero">
+    <div class="cover-hero-left">
+      <div class="cover-badges">
+        <span class="brand-dot">I</span>
+        <span>Innodata.</span>
+        <span class="brand-sep"></span>
+        <span class="brand-h2s">H2S</span>
+      </div>
+      <div class="cover-title">Innodata<br>AI Hackathon</div>
+      <div class="cover-sub">
+        Build the <span class="accent-orange">engines</span> that benchmark the <span class="accent-orange">future of AI</span>.
+      </div>
+    </div>
+    <svg width="360" height="290" viewBox="0 0 360 290" fill="none">
+      <circle cx="95" cy="70" r="16" fill="#38bdf8" opacity="0.9"/>
+      <circle cx="245" cy="55" r="14" fill="#f59e0b" opacity="0.95"/>
+      <circle cx="170" cy="145" r="22" fill="#0077c8" stroke="#7dd3fc" stroke-width="3"/>
+      <circle cx="75" cy="215" r="15" fill="#f59e0b" opacity="0.85"/>
+      <circle cx="275" cy="210" r="18" fill="#38bdf8" opacity="0.9"/>
+      <line x1="95" y1="70" x2="170" y2="145" stroke="#7dd3fc" stroke-width="2.5" opacity="0.7"/>
+      <line x1="245" y1="55" x2="170" y2="145" stroke="#fbbf24" stroke-width="2.5" opacity="0.75"/>
+      <line x1="75" y1="215" x2="170" y2="145" stroke="#fbbf24" stroke-width="2.5" opacity="0.7"/>
+      <line x1="275" y1="210" x2="170" y2="145" stroke="#7dd3fc" stroke-width="2.5" opacity="0.7"/>
+      <line x1="95" y1="70" x2="245" y2="55" stroke="#60a5fa" stroke-width="1.5" opacity="0.45"/>
+      <line x1="75" y1="215" x2="275" y2="210" stroke="#60a5fa" stroke-width="1.5" opacity="0.45"/>
+    </svg>
+  </div>
+  <div class="cover-meta">
+    <div class="meta-row">
+      <div class="meta-label">Team Name :</div>
+      <div class="meta-val">DeepThink</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">Team Leader Name :</div>
+      <div class="meta-val">Deepak Kumar</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">Team Member :</div>
+      <div class="meta-val">Shivansh Gautam</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-label">Problem Statement :</div>
+      <div class="meta-val">Challenge 01: Coding Task Factory</div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 2: BRIEF ABOUT THE IDEA -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Brief about the Idea</h2>
+    <div class="lead-box">
+      Build an automated, AST-grounded <strong>Coding Task Factory</strong> that ingests <code>pallets/click</code> (release <code>8.5.1</code>, commit <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>), synthesizes non-overlapping feature-development tasks with cleanroom spec/test/patch separation, packages them strictly to <strong>Harbor v0.25.x</strong>, and validates every task via <code>harbor lint</code>, repeatable <code>nop</code>/<code>oracle</code> passes, and AST mutation testing.
+    </div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-num">5 / 5</div>
+        <div class="kpi-lbl">Distinct Subsystems Covered (Zero Bug-Fix Tasks)</div>
+      </div>
+      <div class="kpi orange">
+        <div class="kpi-num">0.0 / 1.0</div>
+        <div class="kpi-lbl">Repeatable <code>nop</code> &amp; <code>oracle</code> Rewards (2x Clean Runs)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num">34 / 34</div>
+        <div class="kpi-lbl">AST Mutants Killed (100% Mutation Score)</div>
+      </div>
+      <div class="kpi orange">
+        <div class="kpi-num">0.2129</div>
+        <div class="kpi-lbl">Max Instruction Jaccard (0.0 Symbol Overlap)</div>
+      </div>
+    </div>
+    <div class="card card-blue">
+      <h3>Core End-to-End Guarantees</h3>
+      <ul class="clean">
+        <li><strong>Strictly Upstream-Clean Feature Tasks:</strong> Starts at verified release commit <code>cf19179e8e2f</code> where all 2,350 baseline Click tests pass.</li>
+        <li><strong>Harbor v0.25.x Native Packaging:</strong> Emits <code>instruction.md</code>, <code>task.toml</code>, <code>environment/Dockerfile</code>, <code>solution/solve.sh</code>, <code>tests/fail_to_pass.json</code>, <code>tests/pass_to_pass.json</code>, and SWE-bench-style <code>grade.py</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 3: OPPORTUNITY & USP -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Opportunity &amp; Unique Selling Proposition (USP)</h2>
+    <div class="grid-2">
+      <div class="card card-orange">
+        <h3>Why Existing Approaches Fall Short</h3>
+        <ul class="clean">
+          <li><strong>Manual Benchmarks Don't Scale:</strong> Hand-authored tasks risk contamination from upstream commits and take days per instance.</li>
+          <li><strong>Naive LLM Prompting Breaks:</strong> Asking one prompt for a diff + tests causes broken unified diff offsets, test leakage, or tests that already pass on <code>base_commit</code>.</li>
+          <li><strong>Repetitive Variants:</strong> Prompting without AST constraints yields reworded tasks hitting the same symbol.</li>
+        </ul>
+      </div>
+      <div class="card card-blue">
+        <h3>How Our Task Factory Solves It (USP)</h3>
+        <ul class="clean">
+          <li><strong>Cleanroom 3-Role Synthesis:</strong> Isolates Spec Architect &rarr; Blind Test Author &rarr; Reference Implementer + repair loop to prevent leakage.</li>
+          <li><strong>Worktree <code>git diff</code> Generation:</strong> Structured edits are applied in isolated git clones to produce 100% valid <code>git apply</code> patches.</li>
+          <li><strong>AST Variation Guard:</strong> Enforces subsystem diversity and verifies low Jaccard overlap (<code>max_symbol_jaccard = 0.0</code>).</li>
+          <li><strong>AST Mutation Gate:</strong> Mutates changed patch lines to prove feature tests kill real logic faults (<code>34/34</code> killed).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 4: LIST OF FEATURES -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Key Features Offered by the Solution</h2>
+    <div class="grid-2">
+      <div class="card card-blue">
+        <h3>1. Python AST &amp; Test-Import Profiler</h3>
+        <p>Parses <code>src/click/*.py</code> and <code>tests/*.py</code> via Python's <code>ast</code> module to map public classes, methods, extension surfaces, and regression test dependencies directly from the pinned commit.</p>
+      </div>
+      <div class="card card-orange">
+        <h3>2. Substantive Variation Planner</h3>
+        <p>Rotates across 5 orthogonal Click subsystems (parameter constraints, ParamType normalization, help formatting, Group dispatch aliases, and shell completion metadata) and audits Jaccard distance.</p>
+      </div>
+      <div class="card card-orange">
+        <h3>3. Dual-Mode Cleanroom Synthesizer</h3>
+        <p>Supports open-ended LLM synthesis (<code>--mode llm</code> via LiteLLM / pure-Python <code>httpx</code> fallback with multi-turn repair) and offline deterministic AST-grounded blueprints (<code>--mode blueprint</code>).</p>
+      </div>
+      <div class="card card-blue">
+        <h3>4. Harbor v0.25.x Separate-Verifier &amp; Mutator</h3>
+        <p>Packages LF-safe containers with <code>environment_mode = "separate"</code> + <code>artifacts = ["/app/src"]</code>, runs repeatable <code>nop</code>/<code>oracle</code> checks across 1,930 regression tests, and runs AST mutation testing.</p>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 5: PROCESS FLOW DIAGRAM -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Process Flow Diagram (End-to-End Task Generation &amp; Verification)</h2>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+      <svg width="1160" height="450" viewBox="0 0 1160 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Row 1 Boxes -->
+        <rect x="20" y="45" width="190" height="105" rx="12" fill="#0f172a" stroke="#0077c8" stroke-width="2.5"/>
+        <text x="115" y="88" fill="#38bdf8" font-size="16" font-weight="700" text-anchor="middle">1. Repo Checkout</text>
+        <text x="115" y="114" fill="#e2e8f0" font-size="14" text-anchor="middle">pallets/click @ 8.5.1</text>
+        <text x="115" y="133" fill="#94a3b8" font-size="12.5" text-anchor="middle">commit cf19179e8e2f</text>
+
+        <path d="M212 97 H252" stroke="#0077c8" stroke-width="3" marker-end="url(#arrowB)"/>
+
+        <rect x="256" y="45" width="195" height="105" rx="12" fill="#f8fafc" stroke="#0077c8" stroke-width="2.5"/>
+        <text x="353" y="85" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">2. AST Profiler</text>
+        <text x="353" y="110" fill="#334155" font-size="13.5" text-anchor="middle">Symbols, docstrings &amp;</text>
+        <text x="353" y="130" fill="#334155" font-size="13.5" text-anchor="middle">test-import mappings</text>
+
+        <path d="M453 97 H493" stroke="#0077c8" stroke-width="3" marker-end="url(#arrowB)"/>
+
+        <rect x="497" y="45" width="205" height="105" rx="12" fill="#f8fafc" stroke="#0077c8" stroke-width="2.5"/>
+        <text x="599" y="85" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">3. Variation Planner</text>
+        <text x="599" y="110" fill="#334155" font-size="13.5" text-anchor="middle">5 orthogonal subsystems</text>
+        <text x="599" y="130" fill="#334155" font-size="13.5" text-anchor="middle">+ Jaccard guard</text>
+
+        <path d="M704 97 H744" stroke="#0077c8" stroke-width="3" marker-end="url(#arrowB)"/>
+
+        <rect x="748" y="45" width="380" height="105" rx="12" fill="#eff6ff" stroke="#0077c8" stroke-width="2.5"/>
+        <text x="938" y="80" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">4. Cleanroom 3-Role Synthesis</text>
+        <text x="938" y="106" fill="#1e293b" font-size="13.5" text-anchor="middle">Spec Architect &rarr; Blind Test Author &rarr; Implementer</text>
+        <text x="938" y="128" fill="#475569" font-size="13" text-anchor="middle">Isolated git clone edits &rarr; verified reference.patch</text>
+
+        <!-- Down arrow to gate -->
+        <path d="M938 152 V215" stroke="#e87722" stroke-width="3" marker-end="url(#arrowO)"/>
+
+        <!-- Row 2 Boxes (Right to Left flow) -->
+        <rect x="778" y="220" width="320" height="110" rx="12" fill="#fff7ed" stroke="#e87722" stroke-width="2.5"/>
+        <text x="938" y="256" fill="#9a3412" font-size="16" font-weight="700" text-anchor="middle">5. Gate Pre-Check &amp; Repair Loop</text>
+        <text x="938" y="282" fill="#334155" font-size="13.5" text-anchor="middle">All fail_to_pass FAIL on nop (0.0)</text>
+        <text x="938" y="303" fill="#334155" font-size="13.5" text-anchor="middle">All f2p + p2p PASS on oracle (1.0)</text>
+
+        <!-- Repair loop arrow -->
+        <path d="M1098 275 H1135 V97 H1130" stroke="#e87722" stroke-width="2.2" stroke-dasharray="6 4"/>
+        <text x="1142" y="192" fill="#c2410c" font-size="12" font-weight="700" transform="rotate(-90 1142 192)" text-anchor="middle">RETRY ON FAIL</text>
+
+        <path d="M776 275 H716" stroke="#0077c8" stroke-width="3" marker-end="url(#arrowB)"/>
+
+        <rect x="460" y="220" width="252" height="110" rx="12" fill="#f8fafc" stroke="#0077c8" stroke-width="2.5"/>
+        <text x="586" y="256" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">6. Harbor Packager</text>
+        <text x="586" y="281" fill="#334155" font-size="13.5" text-anchor="middle">task.toml, instruction.md,</text>
+        <text x="586" y="302" fill="#334155" font-size="13.5" text-anchor="middle">Dockerfile, solve.sh, grade.py</text>
+
+        <path d="M458 275 H398" stroke="#0077c8" stroke-width="3" marker-end="url(#arrowB)"/>
+
+        <rect x="20" y="220" width="374" height="110" rx="12" fill="#0f172a" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="207" y="256" fill="#4ade80" font-size="16" font-weight="700" text-anchor="middle">7. Validation &amp; Mutation Matrix</text>
+        <text x="207" y="281" fill="#e2e8f0" font-size="13.5" text-anchor="middle">harbor lint (0 findings) + 2x nop/oracle</text>
+        <text x="207" y="303" fill="#e2e8f0" font-size="13.5" text-anchor="middle">+ AST Mutator &rarr; validation_summary.json</text>
+
+        <!-- Bottom note -->
+        <rect x="20" y="365" width="1108" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="574" y="400" fill="#1e293b" font-size="15.5" font-weight="600" text-anchor="middle">
+          Reward Formula (grade.py):  any regression test fails &rarr; 0.0   |   all feature tests pass &rarr; 1.0   |   partial &rarr; f2p_passed / f2p_total
+        </text>
+        <defs>
+          <marker id="arrowB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0077c8"/></marker>
+          <marker id="arrowO" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#e87722"/></marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 6: WIREFRAMES / MOCKUPS -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">CLI Interface, Harbor Package Layout &amp; Live Validation Output</h2>
+    <div style="display:grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap:18px; flex:1;">
+      <div style="min-width:0;">
+        <div class="terminal" style="height: 100%; font-size:12px; padding:14px 16px;">$ task-factory pipeline --repo repos/click --out generated_tasks --count 5 --repeat 2
+
+Generating 5 tasks for click @cf19179e8e2f
+  <span class="t-green">&#10003;</span> click-option-conflicts-with         (f2p=4, p2p=817)
+  <span class="t-green">&#10003;</span> click-ip-network-param-type         (f2p=3, p2p=71)
+  <span class="t-green">&#10003;</span> click-help-examples-section         (f2p=3, p2p=179)
+  <span class="t-green">&#10003;</span> click-group-command-aliases         (f2p=3, p2p=129)
+  <span class="t-green">&#10003;</span> click-choice-completion-descriptions (f2p=3, p2p=734)
+<span class="t-cyan">Variation Verified: True</span> (subsystems=5/5, max_jaccard=0.2129)
+
+          Harbor Task Validation Matrix
++-------------------------------+------+---------+---------+----------+-------+
+| Task ID                       | Lint | nop(2x) | orc(2x) | Mutants  | State |
++-------------------------------+------+---------+---------+----------+-------+
+| click-choice-completion-desc  | PASS | 0.0/0.0 | 1.0/1.0 | 8/8 100% | <span class="t-green">VALID</span> |
+| click-group-command-aliases   | PASS | 0.0/0.0 | 1.0/1.0 | 8/8 100% | <span class="t-green">VALID</span> |
+| click-help-examples-section   | PASS | 0.0/0.0 | 1.0/1.0 | 2/2 100% | <span class="t-green">VALID</span> |
+| click-ip-network-param-type   | PASS | 0.0/0.0 | 1.0/1.0 | 8/8 100% | <span class="t-green">VALID</span> |
+| click-option-conflicts-with   | PASS | 0.0/0.0 | 1.0/1.0 | 8/8 100% | <span class="t-green">VALID</span> |
++-------------------------------+------+---------+---------+----------+-------+
+$ harbor lint generated_tasks/click-*   # Exit Code: 0</div>
+      </div>
+      <div class="card card-blue" style="min-width:0; display:flex; flex-direction:column; justify-content:space-between; padding:18px;">
+        <div>
+          <h3>Harbor v0.25.x Task Package Anatomy</h3>
+          <div class="terminal" style="margin-top:10px; font-size:11.5px; line-height:1.42; padding:12px 14px;">generated_tasks/&lt;task_id&gt;/
+&#9500;&#9472;&#9472; instruction.md        <span class="t-amber"># Agent-visible spec only</span>
+&#9500;&#9472;&#9472; task.toml             <span class="t-amber"># base_commit + separate verifier</span>
+&#9500;&#9472;&#9472; environment/
+&#9474;   &#9492;&#9472;&#9472; Dockerfile        <span class="t-amber"># python:3.12-slim + pinned deps</span>
+&#9500;&#9472;&#9472; solution/
+&#9474;   &#9500;&#9472;&#9472; reference.patch   <span class="t-amber"># Unified diff via git diff</span>
+&#9474;   &#9492;&#9472;&#9472; solve.sh          <span class="t-amber"># Applies patch (LF endings)</span>
+&#9492;&#9472;&#9472; tests/
+    &#9500;&#9472;&#9472; test_generated_*.py
+    &#9500;&#9472;&#9472; fail_to_pass.json <span class="t-amber"># Fail on nop, pass on oracle</span>
+    &#9500;&#9472;&#9472; pass_to_pass.json <span class="t-amber"># Regression guard node IDs</span>
+    &#9500;&#9472;&#9472; grade.py          <span class="t-amber"># Exact reward.txt calculator</span>
+    &#9492;&#9472;&#9472; test.sh           <span class="t-amber"># Runs grade.py in verifier</span></div>
+        </div>
+        <p style="margin-top:10px; font-size:14.5px; line-height:1.4;"><strong>Evidence Artifacts:</strong> <code>validation_summary.json</code>, <code>variation_report.json</code>, and <code>VALIDATION_EVIDENCE.md</code>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 7: ARCHITECTURE DIAGRAM -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Architecture Diagram of the Proposed Solution</h2>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+      <svg width="1160" height="465" viewBox="0 0 1160 465" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Layer 1: Ingestion & Profiling -->
+        <rect x="20" y="15" width="255" height="430" rx="14" fill="#f8fafc" stroke="#0077c8" stroke-width="2.5"/>
+        <rect x="20" y="15" width="255" height="46" rx="14" fill="#0077c8"/>
+        <text x="147" y="44" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">1. Ingestion &amp; Profiling</text>
+
+        <rect x="40" y="82" width="215" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="147" y="110" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">Target Git Repo</text>
+        <text x="147" y="133" fill="#475569" font-size="13" text-anchor="middle">pallets/click @ 8.5.1</text>
+        <text x="147" y="153" fill="#475569" font-size="12.5" text-anchor="middle">40-char SHA pinned</text>
+
+        <rect x="40" y="195" width="215" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="147" y="224" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">AST Symbol Profiler</text>
+        <text x="147" y="248" fill="#475569" font-size="13" text-anchor="middle">Classes, methods, lines</text>
+        <text x="147" y="268" fill="#475569" font-size="13" text-anchor="middle">Extension surface tagging</text>
+        <text x="147" y="288" fill="#475569" font-size="13" text-anchor="middle">Test-import graph</text>
+
+        <rect x="40" y="328" width="215" height="95" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="147" y="357" fill="#1e3a8a" font-size="15" font-weight="700" text-anchor="middle">Variation Planner</text>
+        <text x="147" y="381" fill="#1e40af" font-size="13" text-anchor="middle">5 distinct subsystems</text>
+        <text x="147" y="401" fill="#1e40af" font-size="13" text-anchor="middle">Jaccard similarity guard</text>
+
+        <!-- Arrow 1->2 -->
+        <path d="M277 230 H315" stroke="#0077c8" stroke-width="3" marker-end="url(#aB)"/>
+
+        <!-- Layer 2: Cleanroom Synthesis -->
+        <rect x="318" y="15" width="305" height="430" rx="14" fill="#f8fafc" stroke="#e87722" stroke-width="2.5"/>
+        <rect x="318" y="15" width="305" height="46" rx="14" fill="#e87722"/>
+        <text x="470" y="44" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">2. Cleanroom Synthesis</text>
+
+        <rect x="338" y="82" width="265" height="78" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+        <text x="470" y="108" fill="#9a3412" font-size="14.5" font-weight="700" text-anchor="middle">Role 1: Spec Architect</text>
+        <text x="470" y="131" fill="#334155" font-size="12.5" text-anchor="middle">AST + directive &rarr; instruction.md</text>
+        <text x="470" y="148" fill="#64748b" font-size="12" text-anchor="middle">(Zero implementation leakage)</text>
+
+        <rect x="338" y="176" width="265" height="78" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+        <text x="470" y="202" fill="#9a3412" font-size="14.5" font-weight="700" text-anchor="middle">Role 2: Blind Test Author</text>
+        <text x="470" y="225" fill="#334155" font-size="12.5" text-anchor="middle">instruction.md &rarr; pytest feature suite</text>
+        <text x="470" y="242" fill="#64748b" font-size="12" text-anchor="middle">(Never sees reference patch)</text>
+
+        <rect x="338" y="270" width="265" height="78" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.5"/>
+        <text x="470" y="296" fill="#9a3412" font-size="14.5" font-weight="700" text-anchor="middle">Role 3: Implementer + Blueprint</text>
+        <text x="470" y="319" fill="#334155" font-size="12.5" text-anchor="middle">LiteLLM / httpx REST or Blueprint driver</text>
+        <text x="470" y="336" fill="#64748b" font-size="12" text-anchor="middle">Applies FileEdits &rarr; real git diff</text>
+
+        <rect x="338" y="364" width="265" height="60" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+        <text x="470" y="391" fill="#c2410c" font-size="14" font-weight="700" text-anchor="middle">Iterative Worktree Repair Loop</text>
+        <text x="470" y="410" fill="#475569" font-size="12.5" text-anchor="middle">Feeds stderr back until gates pass</text>
+
+        <!-- Arrow 2->3 -->
+        <path d="M625 230 H663" stroke="#0077c8" stroke-width="3" marker-end="url(#aB)"/>
+
+        <!-- Layer 3: Harbor Packaging & Grading -->
+        <rect x="666" y="15" width="474" height="430" rx="14" fill="#0f172a" stroke="#16a34a" stroke-width="2.5"/>
+        <rect x="666" y="15" width="474" height="46" rx="14" fill="#16a34a"/>
+        <text x="903" y="44" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">3. Harbor v0.25.x Packaging &amp; Verification</text>
+
+        <rect x="690" y="82" width="205" height="160" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="792" y="110" fill="#38bdf8" font-size="15" font-weight="700" text-anchor="middle">Agent Container</text>
+        <text x="792" y="138" fill="#e2e8f0" font-size="13" text-anchor="middle">python:3.12-slim</text>
+        <text x="792" y="160" fill="#e2e8f0" font-size="13" text-anchor="middle">click @ cf19179e8e2f</text>
+        <text x="792" y="182" fill="#e2e8f0" font-size="13" text-anchor="middle">Only instruction.md</text>
+        <text x="792" y="204" fill="#94a3b8" font-size="12.5" text-anchor="middle">Oracle: /solution/solve.sh</text>
+        <text x="792" y="224" fill="#94a3b8" font-size="12.5" text-anchor="middle">Exports /app/src artifact</text>
+
+        <rect x="915" y="82" width="205" height="160" rx="10" fill="#1e293b" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="1017" y="110" fill="#4ade80" font-size="15" font-weight="700" text-anchor="middle">Separate Verifier</text>
+        <text x="1017" y="138" fill="#e2e8f0" font-size="13" text-anchor="middle">Restores /app/src</text>
+        <text x="1017" y="160" fill="#e2e8f0" font-size="13" text-anchor="middle">Mounts /tests/grade.py</text>
+        <text x="1017" y="182" fill="#e2e8f0" font-size="13" text-anchor="middle">fail_to_pass.json</text>
+        <text x="1017" y="204" fill="#e2e8f0" font-size="13" text-anchor="middle">pass_to_pass.json</text>
+        <text x="1017" y="224" fill="#94a3b8" font-size="12.5" text-anchor="middle">Writes reward.txt</text>
+
+        <rect x="690" y="264" width="430" height="160" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="905" y="294" fill="#fbbf24" font-size="15" font-weight="700" text-anchor="middle">Quality &amp; Integrity Gates</text>
+        <text x="905" y="324" fill="#e2e8f0" font-size="12.5" text-anchor="middle">1. harbor lint (Harbor v0.25.0): 0 findings across all 5 tasks</text>
+        <text x="905" y="350" fill="#e2e8f0" font-size="12.5" text-anchor="middle">2. 2x Repeatable Matrix: nop = 0.0 (all f2p fail) | oracle = 1.0 (all pass)</text>
+        <text x="905" y="376" fill="#e2e8f0" font-size="12" text-anchor="middle">3. AST Mutator: negate_branch, flip_comparison, drop_raise, flip_bool</text>
+        <text x="905" y="404" fill="#4ade80" font-size="14" font-weight="700" text-anchor="middle">Result: 34 / 34 Mutants Killed (100%)</text>
+
+        <defs>
+          <marker id="aB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0077c8"/></marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 8: TECHNOLOGIES USED -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Technologies &amp; Declared Tools / Models Used</h2>
+    <div class="grid-3" style="flex:1;">
+      <div class="card card-blue">
+        <h3>Core Pipeline Stack</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li><strong>Python 3.12+</strong> &amp; stdlib <code>ast</code></li>
+          <li><strong>Typer</strong> &amp; <strong>Rich</strong> (CLI &amp; Matrix Tables)</li>
+          <li><strong>Pydantic v2</strong> (Strict Task Schemas)</li>
+          <li><strong>Git</strong> (<code>--shared</code> clones &amp; <code>git diff</code>)</li>
+        </ul>
+      </div>
+      <div class="card card-orange">
+        <h3>Harbor &amp; Verification</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li><strong>Harbor v0.25.0</strong> (<code>harbor==0.25.*</code>)</li>
+          <li><strong>Docker</strong> (<code>python:3.12-slim</code>)</li>
+          <li><strong>pytest 9.2.0</strong> + <code>pytest_runtest_logreport</code></li>
+          <li>Custom <strong>AST Mutation Engine</strong></li>
+        </ul>
+      </div>
+      <div class="card card-blue">
+        <h3>Declared Models &amp; AI Tools</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li><strong>LiteLLM + httpx REST</strong> (Claude / OpenAI / Gemini / OpenRouter / Ollama)</li>
+          <li><strong>Antigravity AI Coding Assistant (Google DeepMind)</strong> used for engineering &amp; AST blueprint catalog design</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="background:#eff6ff; border-color:#bfdbfe;">
+      <p><strong>Target Repository (Compulsory Selection):</strong> <code>https://github.com/pallets/click</code> at release tag <code>8.5.1</code> (<code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>), passing all 2,350 baseline tests with <code>pytest</code> and <code>flit-core</code>.</p>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 9: ESTIMATED IMPLEMENTATION COST -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Estimated Implementation Cost &amp; Operational Efficiency</h2>
+    <div class="grid-2">
+      <div class="card card-blue">
+        <h3>Zero-Overhead Open-Source Core</h3>
+        <ul class="clean">
+          <li>100% open-source Python toolchain (<code>harbor==0.25.*</code>, <code>pytest</code>, <code>ast</code>, <code>typer</code>, <code>pydantic</code>, <code>httpx</code>).</li>
+          <li>Local <code>git clone --shared</code> worktrees avoid network re-cloning per task or mutant (0 extra network clones).</li>
+          <li>Offline <code>--mode blueprint</code> exercises full packaging, <code>harbor lint</code>, and mutation checks at <strong>$0 API cost</strong>.</li>
+        </ul>
+      </div>
+      <div class="card card-orange">
+        <h3>Token-Efficient Live LLM Synthesis</h3>
+        <ul class="clean">
+          <li>AST profiling sends only relevant target modules &amp; symbol summaries rather than dumping the entire repo.</li>
+          <li>Subsystem-mapped <code>pass_to_pass</code> targeting runs 71–817 focused tests in 1.9–7.3s per gate instead of slow full builds.</li>
+          <li>Scales cleanly within organizer-provided LLM API credits across Claude, OpenAI, or Gemini endpoints.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 10: DELIVERABLES & VALIDATION EVIDENCE -->
+<section class="slide">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot">I</span><span>Innodata.</span><span class="brand-sep"></span><span class="brand-h2s">H2S</span></div>
+    <div class="topbar-right">Innodata AI Hackathon</div>
+  </div>
+  <div class="body">
+    <h2 class="slide-title">Validation Results &amp; Hackathon Deliverables</h2>
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Task ID (<code>pallets/click @ 8.5.1</code>)</th>
+          <th>Subsystem</th>
+          <th>f2p</th>
+          <th>p2p</th>
+          <th>nop (2x)</th>
+          <th>oracle (2x)</th>
+          <th>AST Mutants</th>
+          <th>Harbor Lint</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>click-option-conflicts-with</code></td>
+          <td>Parameter Constraints</td>
+          <td>4</td>
+          <td>817</td>
+          <td>0.0 / 0.0</td>
+          <td>1.0 / 1.0</td>
+          <td>8 / 8 (100%)</td>
+          <td><span class="pill-ok">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>click-ip-network-param-type</code></td>
+          <td>Type Conversion</td>
+          <td>3</td>
+          <td>71</td>
+          <td>0.0 / 0.0</td>
+          <td>1.0 / 1.0</td>
+          <td>8 / 8 (100%)</td>
+          <td><span class="pill-ok">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>click-help-examples-section</code></td>
+          <td>Help Formatting</td>
+          <td>3</td>
+          <td>179</td>
+          <td>0.0 / 0.0</td>
+          <td>1.0 / 1.0</td>
+          <td>2 / 2 (100%)</td>
+          <td><span class="pill-ok">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>click-group-command-aliases</code></td>
+          <td>Group Routing</td>
+          <td>3</td>
+          <td>129</td>
+          <td>0.0 / 0.0</td>
+          <td>1.0 / 1.0</td>
+          <td>8 / 8 (100%)</td>
+          <td><span class="pill-ok">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>click-choice-completion-descriptions</code></td>
+          <td>Shell Completion</td>
+          <td>3</td>
+          <td>734</td>
+          <td>0.0 / 0.0</td>
+          <td>1.0 / 1.0</td>
+          <td>8 / 8 (100%)</td>
+          <td><span class="pill-ok">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card card-blue" style="padding:14px 18px;">
+      <p style="font-size:15.5px;"><strong>5 Mandatory Deliverables Included:</strong> (1) Runnable source code &amp; 10 passing unit tests (<code>src/task_factory/</code>, <code>tests/test_factory.py</code>), (2) 5 inspectable Harbor v0.25.x tasks (<code>generated_tasks/</code>), (3) Validation &amp; mutation evidence (<code>validation_summary.json</code>, <code>VALIDATION_EVIDENCE.md</code>, <code>validation_dashboard.html</code>), (4) Technical report with failure fixes &amp; model disclosures (<code>TECHNICAL_REPORT.md</code>), and (5) End-to-end demo script &amp; solution deck.</p>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+<!-- SLIDE 11: THANK YOU -->
+<section class="slide">
+  <div class="closing">
+    <div style="max-width:60%;">
+      <div class="cover-badges">
+        <span class="brand-dot">I</span>
+        <span>Innodata.</span>
+        <span class="brand-sep"></span>
+        <span class="brand-h2s">H2S</span>
+      </div>
+      <div style="font-size:58px; font-weight:800; line-height:1.1; margin-bottom:18px;">
+        Innodata<br>AI Hackathon
+      </div>
+      <div style="font-size:26px; line-height:1.35; color:#e2e8f0;">
+        Build the <span class="accent-orange">engines</span> that<br>benchmark the <span class="accent-orange">future of AI</span>.
+      </div>
+      <div class="thank-pill">Thank you</div>
+    </div>
+    <div style="text-align:right; color:#cbd5e1; font-size:18px; line-height:1.7;">
+      <div style="color:#ffffff; font-weight:700; font-size:24px;">Team DeepThink</div>
+      <div>Deepak Kumar (Team Leader) &middot; Shivansh Gautam</div>
+      <div>IIT (ISM) Dhanbad</div>
+      <div>deepakk51688@gmail.com</div>
+      <div>github.com/deepakkumar-deb/InnoData-Hackathon</div>
+    </div>
+  </div>
+  <div class="bottom-bar"></div>
+</section>
+
+</body>
+</html>

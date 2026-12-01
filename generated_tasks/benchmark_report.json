@@ -1,0 +1,146 @@
+{
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "agents": [
+    {
+      "agent_name": "nop",
+      "tasks_evaluated": 5,
+      "mean_reward": 0.0,
+      "full_pass_count": 0,
+      "partial_credit_count": 0,
+      "zero_reward_count": 5,
+      "mean_duration_sec": 3.651
+    },
+    {
+      "agent_name": "oracle",
+      "tasks_evaluated": 5,
+      "mean_reward": 1.0,
+      "full_pass_count": 5,
+      "partial_credit_count": 0,
+      "zero_reward_count": 0,
+      "mean_duration_sec": 3.297
+    }
+  ],
+  "results": [
+    {
+      "task_id": "click-choice-completion-descriptions",
+      "agent_name": "nop",
+      "reward": 0.0,
+      "passed_f2p": 0,
+      "total_f2p": 3,
+      "passed_p2p": 734,
+      "total_p2p": 734,
+      "duration_sec": 5.674,
+      "patch_applied": false,
+      "error": ""
+    },
+    {
+      "task_id": "click-group-command-aliases",
+      "agent_name": "nop",
+      "reward": 0.0,
+      "passed_f2p": 0,
+      "total_f2p": 3,
+      "passed_p2p": 129,
+      "total_p2p": 129,
+      "duration_sec": 2.698,
+      "patch_applied": false,
+      "error": ""
+    },
+    {
+      "task_id": "click-help-examples-section",
+      "agent_name": "nop",
+      "reward": 0.0,
+      "passed_f2p": 0,
+      "total_f2p": 3,
+      "passed_p2p": 179,
+      "total_p2p": 179,
+      "duration_sec": 2.828,
+      "patch_applied": false,
+      "error": ""
+    },
+    {
+      "task_id": "click-ip-network-param-type",
+      "agent_name": "nop",
+      "reward": 0.0,
+      "passed_f2p": 0,
+      "total_f2p": 3,
+      "passed_p2p": 71,
+      "total_p2p": 71,
+      "duration_sec": 2.536,
+      "patch_applied": false,
+      "error": ""
+    },
+    {
+      "task_id": "click-option-conflicts-with",
+      "agent_name": "nop",
+      "reward": 0.0,
+      "passed_f2p": 0,
+      "total_f2p": 4,
+      "passed_p2p": 817,
+      "total_p2p": 817,
+      "duration_sec": 4.521,
+      "patch_applied": false,
+      "error": ""
+    },
+    {
+      "task_id": "click-choice-completion-descriptions",
+      "agent_name": "oracle",
+      "reward": 1.0,
+      "passed_f2p": 3,
+      "total_f2p": 3,
+      "passed_p2p": 734,
+      "total_p2p": 734,
+      "duration_sec": 5.713,
+      "patch_applied": true,
+      "error": ""
+    },
+    {
+      "task_id": "click-group-command-aliases",
+      "agent_name": "oracle",
+      "reward": 1.0,
+      "passed_f2p": 3,
+      "total_f2p": 3,
+      "passed_p2p": 129,
+      "total_p2p": 129,
+      "duration_sec": 2.425,
+      "patch_applied": true,
+      "error": ""
+    },
+    {
+      "task_id": "click-help-examples-section",
+      "agent_name": "oracle",
+      "reward": 1.0,
+      "passed_f2p": 3,
+      "total_f2p": 3,
+      "passed_p2p": 179,
+      "total_p2p": 179,
+      "duration_sec": 2.055,
+      "patch_applied": true,
+      "error": ""
+    },
+    {
+      "task_id": "click-ip-network-param-type",
+      "agent_name": "oracle",
+      "reward": 1.0,
+      "passed_f2p": 3,
+      "total_f2p": 3,
+      "passed_p2p": 71,
+      "total_p2p": 71,
+      "duration_sec": 1.91,
+      "patch_applied": true,
+      "error": ""
+    },
+    {
+      "task_id": "click-option-conflicts-with",
+      "agent_name": "oracle",
+      "reward": 1.0,
+      "passed_f2p": 4,
+      "total_f2p": 4,
+      "passed_p2p": 817,
+      "total_p2p": 817,
+      "duration_sec": 4.383,
+      "patch_applied": true,
+      "error": ""
+    }
+  ]
+}

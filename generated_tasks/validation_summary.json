@@ -1,0 +1,718 @@
+{
+  "repo_url": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "generator_mode": "blueprint",
+  "generator_model": "ast-blueprint-catalog-v1",
+  "tasks_generated": 5,
+  "tasks_validated": 5,
+  "tasks_passed": 5,
+  "variation_metrics": {
+    "task_count": 5,
+    "unique_subsystems": 5,
+    "subsystems": [
+      "decorators_and_command_composition",
+      "help_and_terminal_formatting",
+      "parameter_parsing_and_constraints",
+      "shell_completion_and_testing",
+      "type_conversion_and_validation"
+    ],
+    "unique_feature_categories": 5,
+    "feature_categories": [
+      "command_routing_and_dispatch",
+      "cross_parameter_validation",
+      "domain_param_type_normalization",
+      "help_output_formatting",
+      "shell_completion_metadata_and_filtering"
+    ],
+    "distinct_target_files": [
+      "src/click/__init__.py",
+      "src/click/core.py",
+      "src/click/formatting.py",
+      "src/click/types.py"
+    ],
+    "distinct_modified_symbols_count": 22,
+    "avg_instruction_jaccard": 0.1581,
+    "max_instruction_jaccard": 0.2129,
+    "avg_symbol_jaccard": 0.0,
+    "max_symbol_jaccard": 0.0,
+    "substantive_variation_verified": true
+  },
+  "reports": [
+    {
+      "task_id": "click-choice-completion-descriptions",
+      "task_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata Hackathon\\generated_tasks\\click-choice-completion-descriptions",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": [],
+      "nop_runs": [
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 734,
+          "total_p2p": 734,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 5.138,
+          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 3.23s"
+        },
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 734,
+          "total_p2p": 734,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 4.783,
+          "stdout_tail": "pected keyword argument 'descriptions'\n_______________ test_choice_descriptions_preserve_to_info_dict ________________\ntests\\test_generated_choice_descriptions.py:55: in test_choice_descriptions_preserve_to_info_dict\n    assert choice.descriptions == {\"a\": \"first\", \"b\": \"second\"}\n           ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Choice' object has no attribute 'descriptions'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_choice_descriptions.py::test_choice_mapping_attaches_completion_descriptions\nFAILED tests/test_generated_choice_descriptions.py::test_choice_explicit_descriptions_and_case_insensitive\nFAILED tests/test_generated_choice_descriptions.py::test_choice_descriptions_preserve_to_info_dict\n3 failed, 734 passed in 2.97s"
+        }
+      ],
+      "oracle_runs": [
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 734,
+          "total_p2p": 734,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 5.044,
+          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 3.08s"
+        },
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 734,
+          "total_p2p": 734,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 5.02,
+          "stdout_tail": "..................................................... [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 39%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 68%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 97%]\n.................                                                        [100%]\n737 passed in 3.05s"
+        }
+      ],
+      "repeatable_nop": true,
+      "repeatable_oracle": true,
+      "docker_nop_reward": null,
+      "docker_oracle_reward": null,
+      "mutation_report": {
+        "task_id": "click-choice-completion-descriptions",
+        "total_mutants": 8,
+        "killed_mutants": 8,
+        "survived_mutants": 0,
+        "error_mutants": 0,
+        "mutation_score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "M01",
+            "file_path": "src/click/types.py",
+            "line": 385,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `isinstance(choices, cabc.Mapping)` -> `not (isinstance(choices, cabc.Mapping))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M02",
+            "file_path": "src/click/types.py",
+            "line": 389,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `descriptions is not None` -> `not (descriptions is not None)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M03",
+            "file_path": "src/click/types.py",
+            "line": 512,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `choice in self.descriptions` -> `not (choice in self.descriptions)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M04",
+            "file_path": "src/click/types.py",
+            "line": 379,
+            "operator": "flip_bool",
+            "description": "Flip boolean constant `True` -> `False`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M05",
+            "file_path": "src/click/types.py",
+            "line": 389,
+            "operator": "flip_comparison",
+            "description": "Swap comparison: `descriptions is not None` -> `descriptions is None`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M06",
+            "file_path": "src/click/types.py",
+            "line": 512,
+            "operator": "flip_comparison",
+            "description": "Swap comparison: `choice in self.descriptions` -> `choice not in self.descriptions`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M07",
+            "file_path": "src/click/types.py",
+            "line": 516,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.normalize_choice(key, ctx) == target` -> `not (self.normalize_choice(key, ctx) == target)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M08",
+            "file_path": "src/click/types.py",
+            "line": 387,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `desc` -> `not (desc)`",
+            "killed": true,
+            "status": "killed"
+          }
+        ]
+      },
+      "overall_valid": true,
+      "notes": []
+    },
+    {
+      "task_id": "click-group-command-aliases",
+      "task_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata Hackathon\\generated_tasks\\click-group-command-aliases",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": [],
+      "nop_runs": [
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 129,
+          "total_p2p": 129,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 2.947,
+          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 1.18s"
+        },
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 129,
+          "total_p2p": 129,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 2.424,
+          "stdout_tail": "^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n______________ test_group_alias_collision_and_validation_errors _______________\ntests\\test_generated_group_aliases.py:71: in test_group_alias_collision_and_validation_errors\n    cli.add_command(check, aliases=[\"  \"])\nE   TypeError: Group.add_command() got an unexpected keyword argument 'aliases'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_group_aliases.py::test_group_command_aliases_dispatch_and_canonical_invoked_name\nFAILED tests/test_generated_group_aliases.py::test_group_aliases_help_display_no_duplicates\nFAILED tests/test_generated_group_aliases.py::test_group_alias_collision_and_validation_errors\n3 failed, 128 passed, 1 xfailed in 0.80s"
+        }
+      ],
+      "oracle_runs": [
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 129,
+          "total_p2p": 129,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 2.192,
+          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 0.59s"
+        },
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 129,
+          "total_p2p": 129,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 2.375,
+          "stdout_tail": "........................................................................ [ 54%]\n...........................................................x             [100%]\n131 passed, 1 xfailed in 0.79s"
+        }
+      ],
+      "repeatable_nop": true,
+      "repeatable_oracle": true,
+      "docker_nop_reward": null,
+      "docker_oracle_reward": null,
+      "mutation_report": {
+        "task_id": "click-group-command-aliases",
+        "total_mutants": 8,
+        "killed_mutants": 8,
+        "survived_mutants": 0,
+        "error_mutants": 0,
+        "mutation_score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "M01",
+            "file_path": "src/click/core.py",
+            "line": 1820,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `name in self._aliases` -> `not (name in self._aliases)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M02",
+            "file_path": "src/click/core.py",
+            "line": 1847,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `clean_aliases` -> `not (clean_aliases)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M03",
+            "file_path": "src/click/core.py",
+            "line": 2009,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `cmd is not None` -> `not (cmd is not None)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M04",
+            "file_path": "src/click/core.py",
+            "line": 2012,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `canonical is not None` -> `not (canonical is not None)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M05",
+            "file_path": "src/click/core.py",
+            "line": 1820,
+            "operator": "flip_comparison",
+            "description": "Swap comparison: `name in self._aliases` -> `name not in self._aliases`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M06",
+            "file_path": "src/click/core.py",
+            "line": 1821,
+            "operator": "drop_raise",
+            "description": "Suppress exception raise: `raise ValueError(f'Command name {name!r} conflicts with an existing alias.')` -> `pass`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M07",
+            "file_path": "src/click/core.py",
+            "line": 1826,
+            "operator": "flip_bool_op",
+            "description": "Replace `or` with `and`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M08",
+            "file_path": "src/click/core.py",
+            "line": 1828,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not alias` -> `not (not alias)`",
+            "killed": true,
+            "status": "killed"
+          }
+        ]
+      },
+      "overall_valid": true,
+      "notes": []
+    },
+    {
+      "task_id": "click-help-examples-section",
+      "task_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata Hackathon\\generated_tasks\\click-help-examples-section",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": [],
+      "nop_runs": [
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 179,
+          "total_p2p": 179,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 2.287,
+          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 0.72s"
+        },
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 179,
+          "total_p2p": 179,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 2.012,
+          "stdout_tail": "py:51: in test_command_without_examples_attribute_and_empty_list\n    @click.command(examples=[])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'examples'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_help_examples.py::test_help_formatter_write_examples_renders_and_skips_empty\nFAILED tests/test_generated_help_examples.py::test_command_examples_rendered_between_options_and_epilog\nFAILED tests/test_generated_help_examples.py::test_command_without_examples_attribute_and_empty_list\n3 failed, 179 passed in 0.68s"
+        }
+      ],
+      "oracle_runs": [
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 179,
+          "total_p2p": 179,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 2.058,
+          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 0.57s"
+        },
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 179,
+          "total_p2p": 179,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 1.949,
+          "stdout_tail": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 0.60s"
+        }
+      ],
+      "repeatable_nop": true,
+      "repeatable_oracle": true,
+      "docker_nop_reward": null,
+      "docker_oracle_reward": null,
+      "mutation_report": {
+        "task_id": "click-help-examples-section",
+        "total_mutants": 2,
+        "killed_mutants": 2,
+        "survived_mutants": 0,
+        "error_mutants": 0,
+        "mutation_score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "M01",
+            "file_path": "src/click/core.py",
+            "line": 1327,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.examples` -> `not (self.examples)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M02",
+            "file_path": "src/click/formatting.py",
+            "line": 283,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not examples` -> `not (not examples)`",
+            "killed": true,
+            "status": "killed"
+          }
+        ]
+      },
+      "overall_valid": true,
+      "notes": []
+    },
+    {
+      "task_id": "click-ip-network-param-type",
+      "task_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata Hackathon\\generated_tasks\\click-ip-network-param-type",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": [],
+      "nop_runs": [
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 71,
+          "total_p2p": 71,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 1.863,
+          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.61s"
+        },
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 3,
+          "passed_p2p": 71,
+          "total_p2p": 71,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 2.054,
+          "stdout_tail": "_getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n____________ test_ip_network_metavar_info_dict_and_direct_instance ____________\ntests\\test_generated_ip_network.py:46: in test_ip_network_metavar_info_dict_and_direct_instance\n    click.IPNetwork(version=5)  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^\nsrc\\click\\__init__.py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: IPNetwork\n=========================== short test summary info ===========================\nFAILED tests/test_generated_ip_network.py::test_ip_network_v4_and_v6_parsing\nFAILED tests/test_generated_ip_network.py::test_ip_network_version_and_strict_enforcement\nFAILED tests/test_generated_ip_network.py::test_ip_network_metavar_info_dict_and_direct_instance\n3 failed, 71 passed in 0.63s"
+        }
+      ],
+      "oracle_runs": [
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 71,
+          "total_p2p": 71,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 1.89,
+          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.54s"
+        },
+        {
+          "mode": "oracle",
+          "passed_f2p": 3,
+          "total_f2p": 3,
+          "passed_p2p": 71,
+          "total_p2p": 71,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 1.939,
+          "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 0.54s"
+        }
+      ],
+      "repeatable_nop": true,
+      "repeatable_oracle": true,
+      "docker_nop_reward": null,
+      "docker_oracle_reward": null,
+      "mutation_report": {
+        "task_id": "click-ip-network-param-type",
+        "total_mutants": 8,
+        "killed_mutants": 8,
+        "survived_mutants": 0,
+        "error_mutants": 0,
+        "mutation_score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "M01",
+            "file_path": "src/click/types.py",
+            "line": 910,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `version not in (None, 4, 6)` -> `not (version not in (None, 4, 6))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M02",
+            "file_path": "src/click/types.py",
+            "line": 923,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.version == 4` -> `not (self.version == 4)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M03",
+            "file_path": "src/click/types.py",
+            "line": 925,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.version == 6` -> `not (self.version == 6)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M04",
+            "file_path": "src/click/types.py",
+            "line": 937,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `isinstance(value, ipaddress.IPv4Network)` -> `not (isinstance(value, ipaddress.IPv4Network))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M05",
+            "file_path": "src/click/types.py",
+            "line": 946,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `isinstance(value, ipaddress.IPv6Network)` -> `not (isinstance(value, ipaddress.IPv6Network))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M06",
+            "file_path": "src/click/types.py",
+            "line": 955,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not isinstance(value, str)` -> `not (not isinstance(value, str))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M07",
+            "file_path": "src/click/types.py",
+            "line": 908,
+            "operator": "flip_bool",
+            "description": "Flip boolean constant `False` -> `True`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M08",
+            "file_path": "src/click/types.py",
+            "line": 910,
+            "operator": "flip_comparison",
+            "description": "Swap comparison: `version not in (None, 4, 6)` -> `version in (None, 4, 6)`",
+            "killed": true,
+            "status": "killed"
+          }
+        ]
+      },
+      "overall_valid": true,
+      "notes": []
+    },
+    {
+      "task_id": "click-option-conflicts-with",
+      "task_dir": "C:\\Users\\deepa\\OneDrive\\Documents\\Innodata Hackathon\\generated_tasks\\click-option-conflicts-with",
+      "harbor_lint_passed": true,
+      "harbor_lint_findings": [],
+      "nop_runs": [
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 4,
+          "passed_p2p": 817,
+          "total_p2p": 817,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 4.382,
+          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 2.90s"
+        },
+        {
+          "mode": "nop",
+          "passed_f2p": 0,
+          "total_f2p": 4,
+          "passed_p2p": 817,
+          "total_p2p": 817,
+          "reward": 0.0,
+          "expected_reward": 0.0,
+          "matched_expectation": true,
+          "duration_sec": 7.312,
+          "stdout_tail": "_generated_conflicts_with.py:65: in test_conflicts_with_help_metadata_and_self_conflict_validation\n    click.Option([\"--dup\"], conflicts_with=[\"dup\"])\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'\n=========================== short test summary info ===========================\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_cli_raises_usage_error\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_ignores_defaults_and_default_map\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_envvar_and_cli_combination\nFAILED tests/test_generated_conflicts_with.py::test_conflicts_with_help_metadata_and_self_conflict_validation\n4 failed, 817 passed in 4.89s"
+        }
+      ],
+      "oracle_runs": [
+        {
+          "mode": "oracle",
+          "passed_f2p": 4,
+          "total_f2p": 4,
+          "passed_p2p": 817,
+          "total_p2p": 817,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 5.802,
+          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 4.15s"
+        },
+        {
+          "mode": "oracle",
+          "passed_f2p": 4,
+          "total_f2p": 4,
+          "passed_p2p": 817,
+          "total_p2p": 817,
+          "reward": 1.0,
+          "expected_reward": 1.0,
+          "matched_expectation": true,
+          "duration_sec": 5.739,
+          "stdout_tail": "..................................................... [ 26%]\n........................................................................ [ 35%]\n........................................................................ [ 43%]\n........................................................................ [ 52%]\n........................................................................ [ 61%]\n........................................................................ [ 70%]\n........................................................................ [ 78%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.............................                                            [100%]\n821 passed in 3.73s"
+        }
+      ],
+      "repeatable_nop": true,
+      "repeatable_oracle": true,
+      "docker_nop_reward": null,
+      "docker_oracle_reward": null,
+      "mutation_report": {
+        "task_id": "click-option-conflicts-with",
+        "total_mutants": 8,
+        "killed_mutants": 8,
+        "survived_mutants": 0,
+        "error_mutants": 0,
+        "mutation_score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "M01",
+            "file_path": "src/click/core.py",
+            "line": 177,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not conflicts_with` -> `not (not conflicts_with)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M02",
+            "file_path": "src/click/core.py",
+            "line": 182,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `norm and norm not in seen` -> `not (norm and norm not in seen)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M03",
+            "file_path": "src/click/core.py",
+            "line": 197,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not param.name or not param.conflicts_with` -> `not (not param.name or not param.conflicts_with)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M04",
+            "file_path": "src/click/core.py",
+            "line": 199,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not _is_explicit(param.name)` -> `not (not _is_explicit(param.name))`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M05",
+            "file_path": "src/click/core.py",
+            "line": 1421,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `not ctx.resilient_parsing` -> `not (not ctx.resilient_parsing)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M06",
+            "file_path": "src/click/core.py",
+            "line": 2435,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.name and self.name in self.conflicts_with` -> `not (self.name and self.name in self.conflicts_with)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M07",
+            "file_path": "src/click/core.py",
+            "line": 3470,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `'conflicts_with' in extra` -> `not ('conflicts_with' in extra)`",
+            "killed": true,
+            "status": "killed"
+          },
+          {
+            "mutant_id": "M08",
+            "file_path": "src/click/core.py",
+            "line": 3562,
+            "operator": "negate_branch",
+            "description": "Negate if condition: `self.conflicts_with` -> `not (self.conflicts_with)`",
+            "killed": true,
+            "status": "killed"
+          }
+        ]
+      },
+      "overall_valid": true,
+      "notes": []
+    }
+  ]
+}

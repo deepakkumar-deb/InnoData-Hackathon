@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "innodata-task-factory"
+version = "0.1.0"
+description = "Automated Harbor v0.25.x Coding Task Factory and Validation Pipeline for Innodata AI Hackathon"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.25.*",
+    "litellm>=1.92.0",
+    "pydantic>=2.12.0",
+    "pytest>=8.4.0",
+    "rich>=14.0.0",
+    "typer>=0.16.0",
+]
+
+[project.scripts]
+task-factory = "task_factory.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

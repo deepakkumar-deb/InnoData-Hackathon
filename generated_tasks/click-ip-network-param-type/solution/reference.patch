@@ -1,0 +1,124 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..daed11f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import IPNetwork as IPNetwork
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..a87ddb4 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -20,6 +20,8 @@ from .utils import _safecall
+ from .utils import format_filename
+ 
+ if t.TYPE_CHECKING:
++    import ipaddress
++
+     import typing_extensions as te
+ 
+     from .core import Context
+@@ -885,6 +887,98 @@ class BoolParamType(ParamType[bool]):
+         return "BOOL"
+ 
+ 
++class IPNetworkInfoDict(ParamTypeInfoDict):
++    version: t.Literal[4, 6] | None
++    strict: bool
++
++
++class IPNetwork(ParamType["ipaddress.IPv4Network | ipaddress.IPv6Network"]):
++    """The IPNetwork type converts CIDR strings into ``ipaddress`` network objects.
++
++    :param version: Restrict accepted networks to IPv4 (``4``) or IPv6 (``6``).
++        Defaults to ``None``, accepting either version.
++    :param strict: If ``True``, host bits must not be set in the CIDR input.
++    """
++
++    name = "cidr"
++    version: t.Literal[4, 6] | None
++    strict: bool
++
++    def __init__(
++        self, version: t.Literal[4, 6] | None = None, strict: bool = False
++    ) -> None:
++        if version not in (None, 4, 6):
++            raise ValueError(f"Invalid IP version {version!r}; expected None, 4, or 6.")
++        self.version = version
++        self.strict = strict
++
++    def to_info_dict(self) -> IPNetworkInfoDict:
++        return {
++            "version": self.version,
++            "strict": self.strict,
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        if self.version == 4:
++            return "IPv4_CIDR"
++        if self.version == 6:
++            return "IPv6_CIDR"
++        return "CIDR"
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> ipaddress.IPv4Network | ipaddress.IPv6Network:
++        import ipaddress
++
++        if isinstance(value, ipaddress.IPv4Network):
++            if self.version == 6:
++                self.fail(
++                    _("{value!r} is not a valid IPv6 network.").format(value=str(value)),
++                    param,
++                    ctx,
++                )
++            return value
++
++        if isinstance(value, ipaddress.IPv6Network):
++            if self.version == 4:
++                self.fail(
++                    _("{value!r} is not a valid IPv4 network.").format(value=str(value)),
++                    param,
++                    ctx,
++                )
++            return value
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid CIDR network.").format(value=value),
++                param,
++                ctx,
++            )
++
++        cleaned = value.strip()
++        try:
++            if self.version == 4:
++                return ipaddress.IPv4Network(cleaned, strict=self.strict)
++            if self.version == 6:
++                return ipaddress.IPv6Network(cleaned, strict=self.strict)
++            return ipaddress.ip_network(cleaned, strict=self.strict)
++        except ValueError as exc:
++            self.fail(
++                _("{value!r} is not a valid CIDR network: {reason}").format(
++                    value=value, reason=exc
++                ),
++                param,
++                ctx,
++            )
++
++    def __repr__(self) -> str:
++        return f"IPNetwork(version={self.version!r}, strict={self.strict!r})"
++
++
+ class UUIDParameterType(ParamType[uuid.UUID]):
+     name = "uuid"
+ 
